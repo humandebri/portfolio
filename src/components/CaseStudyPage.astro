@@ -101,6 +101,21 @@ const otherLocaleLabel = locale === 'ja' ? 'EN' : 'JA';
       }
     </dl>
 
+    {
+      study.image && (
+        <figure class="mt-8 border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-[#0d0d0f]">
+          <img
+            src={study.image.src}
+            alt={study.image.alt[locale]}
+            class="w-full border border-zinc-100 object-contain dark:border-zinc-800"
+          />
+          <figcaption class="mt-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+            {study.image.caption[locale]}
+          </figcaption>
+        </figure>
+      )
+    }
+
     <!-- Case study sections -->
     <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
       {

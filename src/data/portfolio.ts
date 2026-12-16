@@ -23,6 +23,7 @@ export interface Project {
     src: string;
     alt: Record<Locale, string>;
     caption: Record<Locale, string>;
+    invertInDark?: boolean;
   };
 }
 
@@ -50,6 +51,11 @@ export interface CaseStudy {
   projectId: string;
   title: string;
   subtitle: Record<Locale, string>;
+  image?: {
+    src: string;
+    alt: Record<Locale, string>;
+    caption: Record<Locale, string>;
+  };
   meta: {
     label: Record<Locale, string>;
     value: Record<Locale, string>;
@@ -83,8 +89,13 @@ export const profile = {
       ja: 'ハウスメーカー設計 → Web開発 → AIメモリ企業',
       en: 'Architecture → Web Dev → AI Memory',
     },
+    activity: { ja: 'GitHub 活動', en: 'GitHub Activity' },
+    activityValue: {
+      ja: '2022年1月〜（公開リポジトリ 100+）',
+      en: 'Since Jan 2022 (100+ public repos)',
+    },
     core: { ja: '主要言語', en: 'Core' },
-    oss: { ja: '公開パッケージ', en: 'Published OSS' },
+    oss: { ja: '公開クレート', en: 'Published Crate' },
     email: { ja: '連絡先', en: 'Email' },
   },
   socialLinks: [
@@ -234,7 +245,7 @@ export const uiText: Record<
       emailBtn: 'メール',
     },
     hero: {
-      demoCta: '公開アプリを見る: バスの旅帖 ↗',
+      demoCta: '公開アプリを見る: 旅バスマップ ↗',
       githubCta: 'GitHub (@humandebri) ↗',
     },
     aria: {
@@ -247,7 +258,7 @@ export const uiText: Record<
       workEyebrow: '01 / WORK',
       work: '主な制作物・公開 OSS',
       workNote:
-        'すべて個人の自主開発および公開 OSS リポジトリです（ic-* は分散 Wasm 実行環境 Internet Computer 向けにストレージやランタイムを自作しているシリーズです）。',
+        'GitHub (@humandebri) で公開している主なアプリケーションと OSS クレートです（ic-* は分散 Wasm 実行環境 Internet Computer 向けにストレージやエッジランタイムを実装しているシリーズです）。',
       archive: 'その他の公開リポジトリ',
       experienceEyebrow: '02 / CAREER',
       experience: '職務経歴・バックグラウンド',
@@ -290,7 +301,7 @@ export const uiText: Record<
       workEyebrow: '01 / WORK',
       work: 'Selected Projects & Open Source',
       workNote:
-        'All repositories below are independent personal projects and open-source releases (the ic-* series explores custom storage and edge runtimes on the Internet Computer Wasm runtime).',
+        'Selected applications and open-source crates published on GitHub (@humandebri). The ic-* series explores custom storage and edge runtimes on the Internet Computer Wasm runtime.',
       archive: 'Other Public Repositories',
       experienceEyebrow: '02 / CAREER',
       experience: 'Career & Background',
@@ -313,7 +324,7 @@ export const uiText: Record<
 export const projects: Project[] = [
   {
     id: 'route-bus',
-    name: 'バスの旅帖 (route-bus)',
+    name: '旅バスマップ / バスの旅帖 (route-bus)',
     period: '2026.09–',
     ownership: { ja: '個人開発', en: 'Personal Project' },
     status: { ja: '本番公開中', en: 'Live' },
@@ -352,12 +363,23 @@ export const projects: Project[] = [
         href: 'https://github.com/humandebri/route-bus',
       },
     ],
+    image: {
+      src: '/images/route-bus-preview.png',
+      alt: {
+        ja: '旅バスマップ（route-bus）の公開画面スクリーンショット',
+        en: 'Live production screenshot of Tabi Bus Map (route-bus)',
+      },
+      caption: {
+        ja: '本番公開画面（route-bus.dreamvault.workers.dev）：全国の観光路線クラスターと路線・写真検索 UI',
+        en: 'Live production UI (route-bus.dreamvault.workers.dev): nationwide route clusters and photo-backed route discovery',
+      },
+    },
   },
   {
     id: 'ic-sqlite-vfs',
     name: 'ic-sqlite-vfs',
     period: '2026.05–',
-    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
+    ownership: { ja: 'OSS (Apache-2.0)', en: 'OSS (Apache-2.0)' },
     status: { ja: 'crates.io v2.3.0 保守中', en: 'crates.io v2.3.0' },
     scope: { ja: 'ストレージ基盤 / Rust クレート', en: 'Storage Engine / Rust Crate' },
     featured: true,
@@ -399,7 +421,7 @@ export const projects: Project[] = [
     id: 'cad',
     name: 'CAD',
     period: '2026.09–',
-    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
+    ownership: { ja: '個人開発 · Apache-2.0', en: 'Personal · Apache-2.0' },
     status: { ja: 'Schema 0.3 開発中', en: 'Active (Schema 0.3)' },
     scope: { ja: '2D 製図ツール / Rust', en: '2D Drafting Tool / Rust' },
     featured: true,
@@ -435,13 +457,14 @@ export const projects: Project[] = [
         ja: '受け入れテスト出力（1:50）：NDJSON/TOML 正本から描画した寸法線・ハッチング・円弧・建具記号の SVG / PDF',
         en: 'Acceptance test render (1:50): dimensions, hatching, arcs, and door swings generated from NDJSON/TOML source',
       },
+      invertInDark: true,
     },
   },
   {
     id: 'ic-cell',
     name: 'ic-cell',
     period: '2026.11–',
-    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
     status: { ja: 'プロトタイプ', en: 'Prototype' },
     scope: { ja: 'ステートフル実行基盤', en: 'Stateful Runtime' },
     featured: true,
@@ -472,7 +495,7 @@ export const projects: Project[] = [
     id: 'ic-hono',
     name: 'ic-hono',
     period: '2026.05–',
-    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
     status: { ja: 'v1 preview (0.2.0)', en: 'v1 preview (0.2.0)' },
     scope: { ja: 'Web 標準エッジランタイム', en: 'Edge Runtime Kernel' },
     featured: true,
@@ -503,7 +526,7 @@ export const projects: Project[] = [
     id: 'formal-verify',
     name: 'formal-verify',
     period: '2026.11–',
-    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
     status: { ja: 'v0.6.0 / CI 運用中', en: 'v0.6.0 / CI' },
     scope: { ja: '形式検証 CLI / AI エージェント連携', en: 'Formal Verification CLI' },
     featured: true,
@@ -534,7 +557,7 @@ export const projects: Project[] = [
     id: 'ic-imajev',
     name: 'ic-imajev',
     period: '2026.10–',
-    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
+    ownership: { ja: 'OSS (Apache-2.0)', en: 'OSS (Apache-2.0)' },
     status: { ja: '実験公開中', en: 'Experimental' },
     scope: { ja: '量子化推論ランタイム', en: 'Quantized Inference' },
     featured: false,
@@ -556,7 +579,7 @@ export const projects: Project[] = [
     id: 'ic-embeddings',
     name: 'ic-embeddings',
     period: '2026.10–',
-    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
     status: { ja: '公開中', en: 'Published' },
     scope: { ja: '多言語テキスト埋め込み', en: 'Text Embeddings' },
     featured: false,
@@ -577,7 +600,7 @@ export const projects: Project[] = [
     id: 'ic-native-client',
     name: 'ICNativeClient',
     period: '2026.06–',
-    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
     status: { ja: '公開中', en: 'Published' },
     scope: { ja: 'Swift パッケージ', en: 'Swift Package' },
     featured: false,
@@ -600,10 +623,21 @@ export const caseStudies: Record<string, CaseStudy> = {
   'route-bus': {
     slug: 'route-bus',
     projectId: 'route-bus',
-    title: 'バスの旅帖 (route-bus)',
+    title: '旅バスマップ / バスの旅帖 (route-bus)',
     subtitle: {
       ja: '全国観光路線バスマップ — データ品質設計と Cloudflare エッジ配信',
       en: 'Nationwide Sightseeing Bus Map — Data Quality Pipeline & Edge Delivery',
+    },
+    image: {
+      src: '/images/route-bus-preview.png',
+      alt: {
+        ja: '旅バスマップ（route-bus）の公開画面スクリーンショット',
+        en: 'Live production screenshot of Tabi Bus Map (route-bus)',
+      },
+      caption: {
+        ja: '本番公開画面（route-bus.dreamvault.workers.dev）',
+        en: 'Live production UI (route-bus.dreamvault.workers.dev)',
+      },
     },
     meta: [
       { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人開発（データ収集基盤・バックエンド・地図 UI まで単独実装）', en: 'Personal Project — Solo End-to-End (Data Pipeline, Backend, UI)' } },
@@ -683,7 +717,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       en: 'Designing & Maintaining a Custom Rust SQLite VFS for Persistent Wasm Memory',
     },
     meta: [
-      { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人 OSS（Apache-2.0 / 設計・実装・crates.io リリース保守）', en: 'Personal OSS (Apache-2.0) — Author & Maintainer' } },
+      { label: { ja: 'ライセンス / 担当', en: 'License & Role' }, value: { ja: 'OSS（Apache-2.0 / 設計・実装・crates.io リリース保守）', en: 'Open Source (Apache-2.0) — Author & Maintainer' } },
       { label: { ja: '公開バージョン', en: 'Release' }, value: { ja: 'crates.io v2.3.0（2.x 互換性契約を運用中）', en: 'crates.io v2.3.0 (active 2.x stability contract)' } },
       { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)', en: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)' } },
       { label: { ja: '利用先', en: 'Downstream Use' }, value: { ja: 'ic-cell（セルフホスト Durable Objects 基盤）のストレージ層として利用', en: 'Storage backend for ic-cell (self-hosted Durable Objects runtime)' } },
