@@ -33,6 +33,10 @@ export interface ExperienceItem {
   summary: Record<Locale, string>;
   bullets: Record<Locale, string[]>;
   stack: string[];
+  evidenceLink?: {
+    label: Record<Locale, string>;
+    href: string;
+  };
 }
 
 export interface StackRow {
@@ -75,8 +79,8 @@ export const profile = {
     en: 'Web Backend / Full-Stack Engineer',
   },
   status: {
-    ja: 'Web バックエンド・フルスタック職で転職・就職活動中',
-    en: 'Open to Web Backend / Full-Stack Roles',
+    ja: '在職中（Web バックエンド・フルスタック職で転職活動中）',
+    en: 'Currently Employed — Open to Web Backend / Full-Stack Roles',
   },
   lead: {
     ja: '建築学科を卒業後、ハウスメーカーでの構造設計・実施設計を経てソフトウェア開発へ転身。Web アプリ開発と AI メモリ開発企業での実務を経験し、TypeScript によるプロダクト開発と Rust による永続化・データ処理基盤を手がけています。',
@@ -122,58 +126,67 @@ export const profile = {
 
 export const experiences: ExperienceItem[] = [
   {
-    periodLabel: { ja: '直近の実務', en: 'Recent' },
+    periodLabel: { ja: '2026.01 – 現在（在職中）', en: '2026.01 – Present' },
     role: {
       ja: 'AI メモリ開発企業 — RAG / Wiki 型 DB / AI エコシステム開発',
       en: 'AI Memory Company — RAG, Wiki-Style DB & AI Ecosystem',
     },
     summary: {
-      ja: 'AI メモリ基盤を開発する企業にて、RAG の開発および従来のベクトル DB とは異なる Wiki 型データベースの設計・構築を担当。',
-      en: 'Worked on RAG pipelines and a non-vector, wiki-style knowledge database at an AI memory company, alongside AI ecosystem integrations.',
+      ja: 'AI メモリ基盤（Kinic）を開発する企業にて、RAG の実装および従来のベクトル DB とは異なる Wiki 型データベース・暗号化 Vault・AI エージェント連携基盤の開発に従事。',
+      en: 'Building RAG pipelines, a non-vector wiki-style knowledge database, encrypted vault tooling, and AI agent integrations (Kinic).',
     },
     bullets: {
       ja: [
-        'RAG によるコンテキスト検索の開発と、構造化知識を扱う Wiki 型データベースの構築',
-        'ChatGPT プラグインや現在の AI エージェント / エコシステム周辺の連携基盤を整備',
+        'Wiki 型データベース・Web UI・CLI・ブラウザ拡張・iOS 連携にわたる継続的な機能開発と改善（公開リポジトリ ICME-Lab/kinic-wiki 等で 190+ PRs をマージ）',
+        '自作した Rust 製ストレージ基盤 ic-sqlite-vfs を本番プロダクトの永続化レイヤーとして導入・保守',
+        'MCP（Model Context Protocol）サーバー公開や ChatGPT / Claude 連携など、AI エコシステム接続基盤を整備',
       ],
       en: [
-        'Built RAG retrieval workflows and a structured wiki-style database as an alternative to pure vector storage',
-        'Developed ChatGPT plugins and integration tooling for the broader AI agent ecosystem',
+        'Shipped 190+ merged PRs across the wiki-style database, web UI, CLI, browser clipper, and iOS integrations (including public repo ICME-Lab/kinic-wiki)',
+        'Authored and integrated custom Rust storage crate ic-sqlite-vfs into production workloads',
+        'Built MCP Registry servers and ChatGPT / Claude connection workflows for the AI agent ecosystem',
       ],
     },
-    stack: ['TypeScript', 'Rust', 'Python', 'RAG', 'AI Ecosystem'],
+    stack: ['Rust', 'TypeScript', 'React', 'Python', 'Swift', 'MCP / RAG'],
+    evidenceLink: {
+      label: {
+        ja: '公開リポジトリの PR 履歴を見る (ICME-Lab/kinic-wiki) ↗',
+        en: 'View Public PR History (ICME-Lab/kinic-wiki) ↗',
+      },
+      href: 'https://github.com/ICME-Lab/kinic-wiki/pulls?q=is%3Apr+author%3Ahumandebri',
+    },
   },
   {
-    periodLabel: { ja: 'Web 実務への転身', en: 'Transition to Web' },
+    periodLabel: { ja: '2025.04 – 2026.02', en: '2025.04 – 2026.02' },
     role: {
-      ja: 'Web アプリケーション開発 — フロントエンド / データベース設計',
-      en: 'Web Application Development — Frontend & Database Design',
+      ja: 'Web アプリケーション開発 — フロントエンド / バックエンド・DB 設計',
+      en: 'Web Application Development — Full-Stack & Database Design',
     },
     summary: {
-      ja: '知人からの誘いをきっかけにソフトウェア業界へ移り、TypeScript / React による Web サイト制作とデータベース設計を実務で担当。',
-      en: 'Entered commercial software engineering via referral, building TypeScript/React websites and relational database schemas.',
+      ja: '知人からの誘いをきっかけにソフトウェア開発の実務へ参画。EC・予約システムや査定系 Web サービスにて、チームでの PR ベース開発と DB 設計を担当。',
+      en: 'Joined commercial web projects via referral, working in PR-driven team workflows across e-commerce and matching/assessment web services.',
     },
     bullets: {
       ja: [
-        'TypeScript・React を用いた Web サイトおよび Web アプリケーションの実装',
-        '要件整理からリレーショナルデータベースのテーブル設計・バックエンド連携まで担当',
+        'TypeScript・React・Next.js（React Hook Form / Zod / Tailwind）による画面実装・管理画面・売上集計機能の開発',
+        'PostgreSQL（Supabase / Prisma）を用いたテーブル設計、認証・マイページ・API 連携の実装とコードレビュー',
       ],
       en: [
-        'Implemented websites and web applications with TypeScript and React',
-        'Designed database schemas and data flows from client requirements',
+        'Built customer-facing flows, admin dashboards, and sales analytics with TypeScript, React, Next.js, and Zod',
+        'Designed PostgreSQL schemas (Prisma / Supabase) and implemented auth, user portals, and RESTful APIs in a team PR workflow',
       ],
     },
-    stack: ['TypeScript', 'React', 'SQL', 'Database Design'],
+    stack: ['TypeScript', 'React', 'Next.js', 'PostgreSQL', 'Prisma / Supabase'],
   },
   {
-    periodLabel: { ja: 'キャリア初期', en: 'Early Career' },
+    periodLabel: { ja: '〜 2025.03', en: 'Until 2025.03' },
     role: {
       ja: 'ハウスメーカー — 構造設計（型式認定）・実施設計（住宅 / 施設）',
       en: 'Housing Manufacturer — Structural Certification & Execution Design',
     },
     summary: {
-      ja: '大学で建築を専攻したのちハウスメーカーに入社。構造設計・型式認定のための実験と Python データ解析を経験後、住宅・施設の実施設計を担当。',
-      en: 'Studied architecture at university and joined a housing manufacturer, working in structural certification testing/analysis and building execution design.',
+      ja: '大学で建築を専攻したのちハウスメーカーに入社。構造設計・型式認定のための実験と Python データ解析を経験後、住宅・施設の実施設計を担当（2022年より並行して GitHub でのプログラミングを継続）。',
+      en: 'Studied architecture at university and joined a housing manufacturer in structural certification research and building execution design (coding on GitHub in parallel since Jan 2022).',
     },
     bullets: {
       ja: [
@@ -258,7 +271,7 @@ export const uiText: Record<
       workEyebrow: '01 / WORK',
       work: '主な制作物・公開 OSS',
       workNote:
-        'GitHub (@humandebri) で公開している主なアプリケーションと OSS クレートです（ic-* は分散 Wasm 実行環境 Internet Computer 向けにストレージやエッジランタイムを実装しているシリーズです）。',
+        '個人開発プロダクトおよび実務・技術検証を通じて公開している OSS リポジトリです（各項目に「個人開発」「業務関連 OSS」の区分を記載。ic-* は分散 Wasm 実行環境 Internet Computer 向けのストレージ・ランタイム群です）。',
       archive: 'その他の公開リポジトリ',
       experienceEyebrow: '02 / CAREER',
       experience: '職務経歴・バックグラウンド',
@@ -301,7 +314,7 @@ export const uiText: Record<
       workEyebrow: '01 / WORK',
       work: 'Selected Projects & Open Source',
       workNote:
-        'Selected applications and open-source crates published on GitHub (@humandebri). The ic-* series explores custom storage and edge runtimes on the Internet Computer Wasm runtime.',
+        'Personal products and open-source repositories built across independent R&D and production work (each labeled Personal or Work-Related OSS; ic-* targets the Internet Computer Wasm runtime).',
       archive: 'Other Public Repositories',
       experienceEyebrow: '02 / CAREER',
       experience: 'Career & Background',
@@ -379,13 +392,13 @@ export const projects: Project[] = [
     id: 'ic-sqlite-vfs',
     name: 'ic-sqlite-vfs',
     period: '2026.05–',
-    ownership: { ja: 'OSS (Apache-2.0)', en: 'OSS (Apache-2.0)' },
-    status: { ja: 'crates.io v2.3.0 保守中', en: 'crates.io v2.3.0' },
+    ownership: { ja: '業務関連 OSS (Apache-2.0)', en: 'Work-Related OSS (Apache-2.0)' },
+    status: { ja: 'crates.io v2.3.0 本番採用・保守中', en: 'In Production (v2.3.0)' },
     scope: { ja: 'ストレージ基盤 / Rust クレート', en: 'Storage Engine / Rust Crate' },
     featured: true,
     summary: {
-      ja: 'POSIX や WASI のファイルシステム層を挟まず、SQLite のページ読み書きを Wasm の永続仮想メモリへ直接つなぐカスタム sqlite3_vfs。crates.io に公開し、2.x 系の互換性を維持しています。',
-      en: 'Custom Rust sqlite3_vfs connecting SQLite pager reads and writes directly to persistent Wasm virtual memory without POSIX/WASI filesystems. Published and maintained on crates.io.',
+      ja: 'POSIX や WASI のファイルシステム層を挟まず、SQLite のページ読み書きを Wasm の永続仮想メモリへ直接つなぐカスタム sqlite3_vfs。crates.io に公開し、実務の Wiki 型 DB（ICME-Lab/kinic-wiki）の本番ストレージ層としても採用・保守しています。',
+      en: 'Custom Rust sqlite3_vfs connecting SQLite pager reads and writes directly to persistent Wasm virtual memory without POSIX/WASI filesystems. Published on crates.io and adopted in production by ICME-Lab/kinic-wiki.',
     },
     details: {
       ja: [
@@ -464,7 +477,7 @@ export const projects: Project[] = [
     id: 'ic-cell',
     name: 'ic-cell',
     period: '2026.11–',
-    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
     status: { ja: 'プロトタイプ', en: 'Prototype' },
     scope: { ja: 'ステートフル実行基盤', en: 'Stateful Runtime' },
     featured: true,
@@ -495,7 +508,7 @@ export const projects: Project[] = [
     id: 'ic-hono',
     name: 'ic-hono',
     period: '2026.05–',
-    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
     status: { ja: 'v1 preview (0.2.0)', en: 'v1 preview (0.2.0)' },
     scope: { ja: 'Web 標準エッジランタイム', en: 'Edge Runtime Kernel' },
     featured: true,
@@ -526,7 +539,7 @@ export const projects: Project[] = [
     id: 'formal-verify',
     name: 'formal-verify',
     period: '2026.11–',
-    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
     status: { ja: 'v0.6.0 / CI 運用中', en: 'v0.6.0 / CI' },
     scope: { ja: '形式検証 CLI / AI エージェント連携', en: 'Formal Verification CLI' },
     featured: true,
@@ -557,7 +570,7 @@ export const projects: Project[] = [
     id: 'ic-imajev',
     name: 'ic-imajev',
     period: '2026.10–',
-    ownership: { ja: 'OSS (Apache-2.0)', en: 'OSS (Apache-2.0)' },
+    ownership: { ja: '業務関連 OSS (Apache-2.0)', en: 'Work-Related OSS (Apache-2.0)' },
     status: { ja: '実験公開中', en: 'Experimental' },
     scope: { ja: '量子化推論ランタイム', en: 'Quantized Inference' },
     featured: false,
@@ -579,7 +592,7 @@ export const projects: Project[] = [
     id: 'ic-embeddings',
     name: 'ic-embeddings',
     period: '2026.10–',
-    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
+    ownership: { ja: '業務関連 OSS (MIT)', en: 'Work-Related OSS (MIT)' },
     status: { ja: '公開中', en: 'Published' },
     scope: { ja: '多言語テキスト埋め込み', en: 'Text Embeddings' },
     featured: false,
@@ -600,7 +613,7 @@ export const projects: Project[] = [
     id: 'ic-native-client',
     name: 'ICNativeClient',
     period: '2026.06–',
-    ownership: { ja: 'OSS (MIT)', en: 'OSS (MIT)' },
+    ownership: { ja: '業務関連 OSS (MIT)', en: 'Work-Related OSS (MIT)' },
     status: { ja: '公開中', en: 'Published' },
     scope: { ja: 'Swift パッケージ', en: 'Swift Package' },
     featured: false,
@@ -717,10 +730,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       en: 'Designing & Maintaining a Custom Rust SQLite VFS for Persistent Wasm Memory',
     },
     meta: [
-      { label: { ja: 'ライセンス / 担当', en: 'License & Role' }, value: { ja: 'OSS（Apache-2.0 / 設計・実装・crates.io リリース保守）', en: 'Open Source (Apache-2.0) — Author & Maintainer' } },
+      { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '業務関連 OSS（Apache-2.0 / 単独で設計・実装・crates.io 保守）', en: 'Work-Related OSS (Apache-2.0) — Author & Maintainer' } },
       { label: { ja: '公開バージョン', en: 'Release' }, value: { ja: 'crates.io v2.3.0（2.x 互換性契約を運用中）', en: 'crates.io v2.3.0 (active 2.x stability contract)' } },
       { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)', en: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)' } },
-      { label: { ja: '利用先', en: 'Downstream Use' }, value: { ja: 'ic-cell（セルフホスト Durable Objects 基盤）のストレージ層として利用', en: 'Storage backend for ic-cell (self-hosted Durable Objects runtime)' } },
+      { label: { ja: '本番・応用先', en: 'Production & Downstream' }, value: { ja: 'ICME-Lab/kinic-wiki で本番採用 / ic-cell のストレージ層として利用', en: 'Adopted in production by ICME-Lab/kinic-wiki & used in ic-cell' } },
     ],
     sections: [
       {
