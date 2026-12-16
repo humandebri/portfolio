@@ -12,8 +12,9 @@ interface Props {
 const { title, description, locale, is404 = false } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://portfolio.hude.workers.dev');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const jaUrl = new URL('/', siteUrl);
-const enUrl = new URL('/en/', siteUrl);
+const basePath = Astro.url.pathname.replace(/^\/en(\/|$)/, '/');
+const jaUrl = new URL(basePath, siteUrl);
+const enUrl = new URL(basePath === '/' ? '/en/' : `/en${basePath}`, siteUrl);
 ---
 
 <!doctype html>
