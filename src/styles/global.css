@@ -35,3 +35,28 @@
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  header,
+  footer {
+    position: static !important;
+  }
+
+  header nav,
+  #theme-toggle,
+  #copy-email-btn {
+    display: none !important;
+  }
+
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  article,
+  figure,
+  section > div {
+    break-inside: avoid;
+  }
+}

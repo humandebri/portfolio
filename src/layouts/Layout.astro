@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import type { Locale } from '../data/portfolio';
+import { profile, type Locale } from '../data/portfolio';
 
 interface Props {
   title: string;
@@ -16,6 +16,26 @@ const ogImageUrl = new URL('/og.png', siteUrl);
 const basePath = Astro.url.pathname.replace(/^\/en(\/|$)/, '/');
 const jaUrl = new URL(basePath, siteUrl);
 const enUrl = new URL(basePath === '/' ? '/en/' : `/en${basePath}`, siteUrl);
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.handle,
+  url: siteUrl.href,
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role[locale],
+  sameAs: [profile.githubUrl, profile.cratesIoUrl],
+  knowsAbout: [
+    'TypeScript',
+    'Rust',
+    'Python',
+    'React',
+    'Cloudflare Workers',
+    'SQLite',
+    'WebAssembly',
+    'Formal Verification',
+  ],
+};
 ---
 
 <!doctype html>
@@ -32,6 +52,7 @@ const enUrl = new URL(basePath === '/' ? '/en/' : `/en${basePath}`, siteUrl);
           <link rel="alternate" hreflang="ja" href={jaUrl.href} />
           <link rel="alternate" hreflang="en" href={enUrl.href} />
           <link rel="alternate" hreflang="x-default" href={jaUrl.href} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
         </>
       )
     }
@@ -52,6 +73,15 @@ const enUrl = new URL(basePath === '/' ? '/en/' : `/en${basePath}`, siteUrl);
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    {
+      !is404 && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(personJsonLd)}
+        />
+      )
+    }
     <script is:inline>
       (() => {
         try {

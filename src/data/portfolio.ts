@@ -21,6 +21,8 @@ export interface Project {
   links: ProjectLink[];
   image?: {
     src: string;
+    width: number;
+    height: number;
     alt: Record<Locale, string>;
     caption: Record<Locale, string>;
     invertInDark?: boolean;
@@ -57,8 +59,11 @@ export interface CaseStudy {
   subtitle: Record<Locale, string>;
   image?: {
     src: string;
+    width: number;
+    height: number;
     alt: Record<Locale, string>;
     caption: Record<Locale, string>;
+    invertInDark?: boolean;
   };
   meta: {
     label: Record<Locale, string>;
@@ -378,6 +383,8 @@ export const projects: Project[] = [
     ],
     image: {
       src: '/images/route-bus-preview.png',
+      width: 960,
+      height: 600,
       alt: {
         ja: '旅バスマップ（route-bus）の公開画面スクリーンショット',
         en: 'Live production screenshot of Tabi Bus Map (route-bus)',
@@ -455,13 +462,20 @@ export const projects: Project[] = [
     stack: ['Rust', 'NDJSON / TOML', 'SVG / PDF', 'JWW'],
     links: [
       {
+        label: { ja: '技術解説を読む', en: 'Read Case Study' },
+        href: '/work/cad/',
+        primary: true,
+        internal: true,
+      },
+      {
         label: { ja: 'GitHub', en: 'GitHub' },
         href: 'https://github.com/humandebri/CAD',
-        primary: true,
       },
     ],
     image: {
       src: '/images/cad-preview.png',
+      width: 579,
+      height: 322,
       alt: {
         ja: 'CAD エンジンの受け入れテスト図形（寸法線・ハッチング・円弧・建具記号）の SVG/PDF 出力',
         en: 'Acceptance test output (1:50) rendered to SVG/PDF showing dimensions, hatching, arcs, and door symbols',
@@ -647,6 +661,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     image: {
       src: '/images/route-bus-preview.png',
+      width: 960,
+      height: 600,
       alt: {
         ja: '旅バスマップ（route-bus）の公開画面スクリーンショット',
         en: 'Live production screenshot of Tabi Bus Map (route-bus)',
@@ -798,6 +814,98 @@ export const caseStudies: Record<string, CaseStudy> = {
     links: [
       { label: { ja: 'crates.io で見る', en: 'View on crates.io' }, href: 'https://crates.io/crates/ic-sqlite-vfs', primary: true },
       { label: { ja: 'GitHub リポジトリ', en: 'GitHub Repository' }, href: 'https://github.com/humandebri/ic-sqlite-vfs' },
+    ],
+  },
+  cad: {
+    slug: 'cad',
+    projectId: 'cad',
+    title: 'CAD — Git-Native 2D Architectural Drafting',
+    subtitle: {
+      ja: '建築実施設計の原体験から再設計した、テキスト正本（NDJSON / TOML）ベースの 2D 製図ツール',
+      en: 'Reimagining Jw_cad-Style 2D Architectural Drafting on an AI-Editable NDJSON/TOML Source of Truth',
+    },
+    image: {
+      src: '/images/cad-preview.png',
+      width: 579,
+      height: 322,
+      alt: {
+        ja: 'CAD エンジンの受け入れテスト図形（寸法線・ハッチング・円弧・建具記号）の SVG/PDF 出力',
+        en: 'Acceptance test output (1:50) rendered to SVG/PDF showing dimensions, hatching, arcs, and door symbols',
+      },
+      caption: {
+        ja: '受け入れテスト出力（1:50）：NDJSON/TOML 正本から描画した寸法線・ハッチング・円弧・建具記号の SVG / PDF',
+        en: 'Acceptance test render (1:50): dimensions, hatching, arcs, and door swings generated from NDJSON/TOML source',
+      },
+      invertInDark: true,
+    },
+    meta: [
+      { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人開発 OSS（Apache-2.0 / 設計・Rust コア・GUI まで単独実装）', en: 'Personal OSS (Apache-2.0) — Solo Architecture, Rust Core & Viewer' } },
+      { label: { ja: 'フェーズ', en: 'Current Phase' }, value: { ja: 'Schema 0.3（トランザクション編集・JWW 境界入出力・PDF/SVG 描画）', en: 'Schema 0.3 (Transactional editor, JWW codec, styled PDF/SVG)' } },
+      { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'Rust (Cargo workspace), NDJSON / TOML, Preact / Vite / Tauri, SVG / PDF', en: 'Rust (Cargo workspace), NDJSON / TOML, Preact / Vite / Tauri, SVG / PDF' } },
+      { label: { ja: '着想源', en: 'Origin' }, value: { ja: 'ハウスメーカー実施設計での設備図面統合・修正差分の管理課題', en: 'Drawing diff & coordination pain experienced in architectural execution design' } },
+    ],
+    sections: [
+      {
+        heading: { ja: '01 / 建築実務で感じた課題', en: '01 / Origin in Architectural Practice' },
+        paragraphs: {
+          ja: [
+            'ハウスメーカーの実施設計では、意匠・構造・設備の図面を統合しながら何十回も修正を重ねますが、従来のバイナリ CAD ファイル（JWW 等）では「前回の図面からどの線・寸法・文字が変わったか」を機械的に差分レビューするのが困難でした。',
+            'さらに AI コーディングエージェントが普及しても、バイナリ図面のままでは AI が安全に図面を編集・検査できません。そこで「初日からテキスト（NDJSON / TOML）を唯一の正本にする Git-native 2D CAD」を Rust で設計しました。',
+          ],
+          en: [
+            'During building execution design, coordinating structural, architectural, and MEP drawings involves constant revisions—yet opaque binary CAD files make reviewing exact line or dimension changes error-prone.',
+            'Opaque binaries also prevent coding agents from safely editing or validating drawings. I designed a Rust-based 2D CAD toolchain where human- and AI-readable NDJSON/TOML files are the sole source of truth.',
+          ],
+        },
+      },
+      {
+        heading: { ja: '02 / ADR で最初に切り捨てたもの（スコープ設計）', en: '02 / Explicit Scope Boundaries (ADR)' },
+        bullets: {
+          ja: [
+            '作らないものを先に固定：BIM / 3D / パラメトリック拘束 / 建築法規自動判定は対象外とし、日本の実務で根強い Jw_cad 文化の 2D 幾何プリミティブ（線・円弧・寸法・ハッチング・ブロック参照）に限定しました。',
+            'アプリ内 LLM やクラウド同期を持たない：API キー管理・チーム権限・履歴復元を CAD 本体に抱え込まず、ローカル完結＋Git に委譲することでコア（読込・検査・描画・差分）の信頼性に集中しています。',
+            '後方互換フォールバックを持たない：開発初期の複雑化を防ぐため現行スキーマ（0.3）のみを厳格に受け付け、曖昧な自動マイグレーションを排除しました。',
+          ],
+          en: [
+            'Cut BIM/3D and parametric constraints upfront: scoped strictly to Jw_cad-style 2D geometric primitives, layers, line styles, and annotation dimensions.',
+            'No embedded LLM or cloud sync: delegates version history, branching, and review to Git so the Rust core focuses purely on parsing, validation, diffing, and rendering.',
+            'Strict schema discipline: accepts only the active schema contract with zero silent fallback migrations.',
+          ],
+        },
+      },
+      {
+        heading: { ja: '03 / 意味付き図面 Diff・トランザクション編集・日本語 PDF', en: '03 / Semantic Diffs, Fail-Closed Editing & PDF Output' },
+        bullets: {
+          ja: [
+            '永続 Entity ID による意味付き Diff：図形生成時に ULID ベースの不変 ID を発行し、座標移動や属性変更でも ID を維持。線幅変更・文字バウンディングボックス重なり・用紙外はみ出しまで検知して SVG 重ね表示でレビューできます。',
+            'Fail-closed な正本更新：GUI と AI 編集の双方が共通トランザクションとリビジョン検査を通過します。OS の atomic exchange でファイルを置換し、競合やクラッシュ時は候補バイト列を .cad-recovery に保全して正本破損を防ぎます。',
+            '画面色と印刷色の分離・フォント埋め込み：Jw_cad（JWW v600）の画面表示パレット（SVG 用）と印刷パレット（PDF 用・物理線幅）を両方保持し、日本語 PDF 出力では M+ 1p フォントを決定論的にサブセット化して埋め込んでいます。',
+          ],
+          en: [
+            'Stable entity IDs for semantic visual diffs: tracks additions, deletions, stroke-width changes, text bounding-box collisions, and out-of-sheet entities.',
+            'Atomic, fail-closed transactions: both GUI and AI edits pass through revision checks and OS atomic file exchange, preserving recovery bytes on conflict.',
+            'Dual screen/print palettes & deterministic Japanese PDF subsetting (CIDFontType2 + ToUnicode map).',
+          ],
+        },
+      },
+      {
+        heading: { ja: '04 / JWW 境界コーデックの制約と誠実な扱い', en: '04 / Honest JWW Interop Constraints' },
+        bullets: {
+          ja: [
+            'JWW は正本ではなく「境界入出力形式」として扱い、外部 CAD プロセスに依存しない自前 Rust コーデックで読み書きします。',
+            '未編集プロジェクトの preserve export は原本を byte-exact で返し、編集後はハッシュ検証済み sidecar が欠損・改変していたら fail-closed で停止します（--strict 指定時は近似や文字置換も拒否）。',
+            '任意の編集を挟んだ JWW 再インポートでの完全無劣化往復や Entity ID 維持は保証しないことを仕様として明記しています。',
+          ],
+          en: [
+            'Treats JWW strictly as an import/export boundary via a standalone Rust codec with no external CAD process dependency.',
+            'Returns byte-exact output for unedited preserve exports and fails closed if sidecar hashes mismatch (--strict rejects lossy approximations).',
+            'Explicitly documents that arbitrary edit → JWW export → re-import roundtrips do not guarantee lossless entity ID preservation.',
+          ],
+        },
+      },
+    ],
+    links: [
+      { label: { ja: 'GitHub リポジトリ', en: 'GitHub Repository' }, href: 'https://github.com/humandebri/CAD', primary: true },
     ],
   },
 };

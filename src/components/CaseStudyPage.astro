@@ -106,8 +106,13 @@ const otherLocaleLabel = locale === 'ja' ? 'EN' : 'JA';
         <figure class="mt-8 border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-[#0d0d0f]">
           <img
             src={study.image.src}
+            width={study.image.width}
+            height={study.image.height}
             alt={study.image.alt[locale]}
-            class="w-full border border-zinc-100 object-contain dark:border-zinc-800"
+            class:list={[
+              'w-full border border-zinc-100 object-contain dark:border-zinc-800',
+              study.image.invertInDark && 'dark:invert dark:opacity-85',
+            ]}
           />
           <figcaption class="mt-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
             {study.image.caption[locale]}

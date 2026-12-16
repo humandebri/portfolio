@@ -274,8 +274,11 @@ const resolveHref = (href: string, internal?: boolean) => {
                     <figure class="mt-4 max-w-lg border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-[#0d0d0f]">
                       <img
                         src={project.image.src}
+                        width={project.image.width}
+                        height={project.image.height}
                         alt={project.image.alt[locale]}
                         loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding={idx === 0 ? 'sync' : 'async'}
                         class:list={[
                           'w-full border border-zinc-100 object-contain dark:border-zinc-800',
                           project.image.invertInDark && 'dark:invert dark:opacity-85',
