@@ -2,22 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404 | hude" description="Page not found" locale="ja" is404={true}>
-  <main class="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-6 text-center">
-    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-      404
+<Layout title="404 — hude" description="Page not found" locale="ja" is404={true}>
+  <main class="mx-auto flex min-h-screen max-w-xl flex-col items-start justify-center px-6">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-rose-600 dark:text-rose-500">
+      404 / NOT FOUND
     </p>
-    <h1 class="mt-2 text-2xl font-bold text-zinc-950 dark:text-zinc-50">
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
       ページが見つかりません
     </h1>
-    <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-      The page you are looking for does not exist.
+    <p class="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+      The requested path does not exist.
     </p>
     <a
       href="/"
-      class="mt-6 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+      class="mt-6 border border-zinc-950 bg-zinc-950 px-4 py-2 font-mono text-xs text-white transition-colors hover:bg-white hover:text-zinc-950 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-[#0a0a0a] dark:hover:text-zinc-100"
     >
-      トップへ戻る / Back to Home
+      ← BACK TO INDEX
     </a>
   </main>
 </Layout>
