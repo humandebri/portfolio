@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/portfolio';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  is404?: boolean;
+}
+
+const { title, description, locale, is404 = false } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://portfolio.hude.workers.dev');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const jaUrl = new URL('/', siteUrl);
+const enUrl = new URL('/en/', siteUrl);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      !is404 && (
+        <>
+          <link rel="canonical" href={canonicalUrl.href} />
+          <link rel="alternate" hreflang="ja" href={jaUrl.href} />
+          <link rel="alternate" hreflang="en" href={enUrl.href} />
+          <link rel="alternate" hreflang="x-default" href={jaUrl.href} />
+        </>
+      )
+    }
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {!is404 && <meta property="og:url" content={canonicalUrl.href} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {
+          // Ignore storage access errors in restricted browsing contexts
+        }
+      })();
+    </script>
+  </head>
+  <body class="relative min-h-screen overflow-x-clip antialiased selection:bg-indigo-600/20 selection:text-indigo-700 dark:selection:bg-indigo-400/25 dark:selection:text-indigo-200">
+    <!-- Ambient backdrop -->
+    <div class="pointer-events-none fixed inset-0 -z-20 bg-grid-pattern [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,#000_65%,transparent_100%)]"></div>
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.22),transparent_70%)]"
+    ></div>
+
+    <slot />
+  </body>
+</html>
