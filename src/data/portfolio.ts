@@ -157,7 +157,7 @@ export const experiences: ExperienceItem[] = [
     },
   },
   {
-    periodLabel: { ja: '2025.04 – 2026.02', en: '2025.04 – 2026.02' },
+    periodLabel: { ja: '2025.04 – 2025.12', en: '2025.04 – 2025.12' },
     role: {
       ja: 'Web アプリケーション開発 — フロントエンド / バックエンド・DB 設計',
       en: 'Web Application Development — Full-Stack & Database Design',
@@ -337,7 +337,7 @@ export const uiText: Record<
 export const projects: Project[] = [
   {
     id: 'route-bus',
-    name: '旅バスマップ / バスの旅帖 (route-bus)',
+    name: '旅バスマップ (route-bus)',
     period: '2026.09–',
     ownership: { ja: '個人開発', en: 'Personal Project' },
     status: { ja: '本番公開中', en: 'Live' },
@@ -582,9 +582,13 @@ export const projects: Project[] = [
     stack: ['Rust', 'Wasm', 'Python', 'React'],
     links: [
       {
+        label: { ja: 'Playground', en: 'Playground' },
+        href: 'https://imajev.kinic.xyz',
+        primary: true,
+      },
+      {
         label: { ja: 'GitHub', en: 'GitHub' },
         href: 'https://github.com/humandebri/ic-imajev',
-        primary: true,
       },
     ],
   },
@@ -636,7 +640,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   'route-bus': {
     slug: 'route-bus',
     projectId: 'route-bus',
-    title: '旅バスマップ / バスの旅帖 (route-bus)',
+    title: '旅バスマップ (route-bus)',
     subtitle: {
       ja: '全国観光路線バスマップ — データ品質設計と Cloudflare エッジ配信',
       en: 'Nationwide Sightseeing Bus Map — Data Quality Pipeline & Edge Delivery',
