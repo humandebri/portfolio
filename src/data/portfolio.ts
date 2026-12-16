@@ -131,7 +131,7 @@ export const profile = {
 
 export const experiences: ExperienceItem[] = [
   {
-    periodLabel: { ja: '2024.09 – 現在', en: '2024.09 – Present' },
+    periodLabel: { ja: '2026.01 – 現在', en: '2026.01 – Present' },
     role: {
       ja: 'AIエージェント向け永続ナレッジ基盤・リモートMCPサーバー開発（AIメモリ開発企業）',
       en: 'Persistent Knowledge Infrastructure & Remote MCP Servers (AI Memory Company)',
@@ -155,14 +155,14 @@ export const experiences: ExperienceItem[] = [
     stack: ['Rust', 'TypeScript', 'Python', 'Swift', 'Remote MCP', 'RAG'],
   },
   {
-    periodLabel: { ja: '2024.09 – 現在', en: '2024.09 – Present' },
+    periodLabel: { ja: '2025.04 – 現在', en: '2025.04 – Present' },
     role: {
       ja: 'DBベース Webアプリケーション・ECサイト・RAG開発（クライアント受託・チーム協働）',
       en: 'Database-Driven Web Applications, E-Commerce & RAG (Client Projects / Team Dev)',
     },
     summary: {
-      ja: 'フリーランス（個人事業主）として、業務要件・状態遷移が複雑なWebシステムおよび実店舗向けECサイトの設計・開発・本番運用を担当。',
-      en: 'Designing, shipping, and operating production web systems and e-commerce platforms with complex state transitions and database schemas.',
+      ja: '2024年9月の独立・Web/DB技術習得期間を経て、2025年4月より業務要件・状態遷移が複雑なWebシステムおよび実店舗向けECサイトの設計・開発・本番運用を担当。',
+      en: 'Following independent transition and focused Web/DB development from Sep 2024, designing, shipping, and operating production web systems and e-commerce platforms since Apr 2025.',
     },
     bullets: {
       ja: [
@@ -247,9 +247,9 @@ export const uiText: Record<
   }
 > = {
   ja: {
-    metaTitle: 'hude — Web バックエンド / フルスタックエンジニア',
+    metaTitle: 'hude — バックエンド / フルスタック / AIエージェントエンジニア',
     metaDescription:
-      'ハウスメーカー設計から転身し、Web開発・AIメモリ開発の実務を経て TypeScript / Rust / Python で開発するエンジニア hude のポートフォリオ。',
+      'ハウスメーカーでの構造研究・建築設計（約6年半）を経て独立し、Web/EC開発およびAIエージェント向け永続ナレッジ基盤・リモートMCP開発を TypeScript / Rust / Python で手がけるエンジニア hude のポートフォリオ。',
     nav: {
       work: '制作物',
       experience: '経歴',
@@ -290,9 +290,9 @@ export const uiText: Record<
     },
   },
   en: {
-    metaTitle: 'hude — Web Backend / Full-Stack Engineer',
+    metaTitle: 'hude — Backend / Full-Stack & AI Agent Engineer',
     metaDescription:
-      'Portfolio of hude — software engineer with a background in architectural engineering, commercial web dev, and AI memory systems.',
+      'Portfolio of hude — software engineer with ~6.5 years in structural R&D and architectural design, building database-driven web/e-commerce apps and persistent AI agent infrastructure.',
     nav: {
       work: 'Work',
       experience: 'Career',
@@ -338,7 +338,7 @@ export const projects: Project[] = [
   {
     id: 'route-bus',
     name: '旅バスマップ (route-bus)',
-    period: '2026.09–',
+    period: '2026.10–',
     ownership: { ja: '個人開発', en: 'Personal Project' },
     status: { ja: '本番公開中', en: 'Live' },
     scope: { ja: 'Web アプリ / データパイプライン', en: 'Web App / Data Pipeline' },
@@ -667,7 +667,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人開発（データ収集基盤・バックエンド・地図 UI まで単独実装）', en: 'Personal Project — Solo End-to-End (Data Pipeline, Backend, UI)' } },
       { label: { ja: 'データ規模', en: 'Dataset Scale' }, value: { ja: '661 系統 / 2,259 地点 / 停留所と観光地の紐づけ 12,434 件', en: '661 routes / 2,259 spots / 12,434 verified stop-to-spot links' } },
       { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python', en: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python' } },
-      { label: { ja: '公開状況', en: 'Status' }, value: { ja: '公開中（2026年9月〜）', en: 'Live since September 2026' } },
+      { label: { ja: '公開状況', en: 'Status' }, value: { ja: '公開中（2026年10月〜）', en: 'Live since October 2026' } },
     ],
     sections: [
       {
@@ -908,14 +908,14 @@ export const stackRows: StackRow[] = [
   },
   {
     label: { ja: 'Web / エッジ', en: 'Web / Edge' },
-    items: ['React', 'TanStack Start', 'Astro', 'Hono', 'Tailwind CSS', 'Cloudflare Workers / D1 / R2', 'MapLibre'],
+    items: ['React', 'Next.js', 'TanStack Start', 'Astro', 'Hono', 'Tailwind CSS', 'Cloudflare Workers / D1 / R2', 'MapLibre'],
   },
   {
     label: { ja: 'DB / システム基盤', en: 'Systems / Data' },
-    items: ['SQLite (Custom VFS)', 'Database Design', 'WebAssembly', 'Durable Objects', 'QuickJS', 'GitHub Actions'],
+    items: ['PostgreSQL (Supabase)', 'SQLite (Custom VFS)', 'AWS (EC2)', 'WebAssembly', 'Durable Objects', 'QuickJS', 'GitHub Actions'],
   },
   {
     label: { ja: 'AI / 検証ツール', en: 'AI / Verify' },
-    items: ['RAG / Wiki-Style DB', 'AI Agent Tooling', 'Quantized LLM Inference', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
+    items: ['Remote MCP', 'RAG / Structured VFS', 'AI Agent Tooling', 'Quantized LLM Inference', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
   },
 ];
