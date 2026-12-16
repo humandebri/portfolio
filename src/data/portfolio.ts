@@ -546,13 +546,9 @@ export const projects: Project[] = [
     stack: ['Rust', 'Wasm', 'Python', 'React'],
     links: [
       {
-        label: { ja: 'Playground', en: 'Playground' },
-        href: 'https://imajev.kinic.xyz',
-        primary: true,
-      },
-      {
         label: { ja: 'GitHub', en: 'GitHub' },
         href: 'https://github.com/humandebri/ic-imajev',
+        primary: true,
       },
     ],
   },
