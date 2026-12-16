@@ -1,7 +1,5 @@
 export type Locale = 'ja' | 'en';
 
-export type ProjectCategory = 'web' | 'systems' | 'ai';
-
 export interface ProjectLink {
   label: Record<Locale, string>;
   href: string;
@@ -12,10 +10,10 @@ export interface ProjectLink {
 export interface Project {
   id: string;
   name: string;
-  year: string;
+  period: string;
+  ownership: Record<Locale, string>;
   status: Record<Locale, string>;
   scope: Record<Locale, string>;
-  category: ProjectCategory;
   featured: boolean;
   summary: Record<Locale, string>;
   details: Record<Locale, string[]>;
@@ -29,7 +27,7 @@ export interface Project {
 }
 
 export interface ExperienceItem {
-  phase: string;
+  periodLabel: Record<Locale, string>;
   role: Record<Locale, string>;
   summary: Record<Locale, string>;
   bullets: Record<Locale, string[]>;
@@ -65,32 +63,35 @@ export const profile = {
   githubUsername: 'humandebri',
   githubUrl: 'https://github.com/humandebri',
   cratesIoUrl: 'https://crates.io/crates/ic-sqlite-vfs',
-  email: 'qwertyuiop123456@gmail.com',
-  location: {
-    ja: 'Japan',
-    en: 'Japan',
-  },
+  email: 'kotaro.y0921@gmail.com',
   role: {
-    ja: 'Web Backend / Full-Stack Engineer',
+    ja: 'Web バックエンド / フルスタックエンジニア',
     en: 'Web Backend / Full-Stack Engineer',
   },
   status: {
-    ja: 'Web バックエンド・フルスタック職で就職活動中',
+    ja: 'Web バックエンド・フルスタック職で転職・就職活動中',
     en: 'Open to Web Backend / Full-Stack Roles',
   },
   lead: {
-    ja: '建築の構造設計・実施設計からソフトウェア開発へ転身。Web 開発と AI メモリ開発企業での実務を経て、TypeScript によるプロダクト開発と Rust による永続化・データ処理基盤の設計を得意としています。',
-    en: 'Moved from architectural structural & execution design into software engineering. Experienced in TypeScript/React web development and AI memory systems (RAG, wiki-style databases), with a focus on full-stack web products and Rust storage/data infrastructure.',
+    ja: '建築学科を卒業後、ハウスメーカーでの構造設計・実施設計を経てソフトウェア開発へ転身。Web アプリ開発と AI メモリ開発企業での実務を経験し、TypeScript によるプロダクト開発と Rust による永続化・データ処理基盤を手がけています。',
+    en: 'Graduated in architecture and worked in structural & execution design at a housing manufacturer before moving into software. Experienced in commercial TypeScript/React web apps and AI memory systems (RAG, wiki-style databases), focusing on web products and Rust storage/data infrastructure.',
   },
-  targetRole: {
-    ja: 'Web バックエンド・フルスタックエンジニアを志望しています。TypeScript でのプロダクト開発に加え、データパイプライン、永続化基盤、AI ワークフロー周りの設計・実装で貢献できるチームを探しています。',
-    en: 'Looking for Web Backend or Full-Stack Engineering teams where I can contribute across TypeScript product development, data/storage infrastructure, and practical AI tooling.',
+  specLabels: {
+    status: { ja: '現在の状況', en: 'Status' },
+    career: { ja: 'これまでの経歴', en: 'Background' },
+    careerValue: {
+      ja: 'ハウスメーカー設計 → Web開発 → AIメモリ企業',
+      en: 'Architecture → Web Dev → AI Memory',
+    },
+    core: { ja: '主要言語', en: 'Core' },
+    oss: { ja: '公開パッケージ', en: 'Published OSS' },
+    email: { ja: '連絡先', en: 'Email' },
   },
   socialLinks: [
     {
       label: 'Email',
-      href: 'mailto:qwertyuiop123456@gmail.com',
-      note: 'qwertyuiop123456@gmail.com',
+      href: 'mailto:kotaro.y0921@gmail.com',
+      note: 'kotaro.y0921@gmail.com',
       external: false,
     },
     {
@@ -110,70 +111,70 @@ export const profile = {
 
 export const experiences: ExperienceItem[] = [
   {
-    phase: '03',
+    periodLabel: { ja: '直近の実務', en: 'Recent' },
     role: {
       ja: 'AI メモリ開発企業 — RAG / Wiki 型 DB / AI エコシステム開発',
-      en: 'AI Memory Startup — RAG, Wiki-Style DB & AI Ecosystem',
+      en: 'AI Memory Company — RAG, Wiki-Style DB & AI Ecosystem',
     },
     summary: {
-      ja: 'AI メモリ基盤を開発する企業にて、RAG の実装および従来のベクトル DB とは異なる Wiki 型データベースの設計・構築に従事。',
-      en: 'Built RAG pipelines and a non-vector, wiki-style knowledge database at an AI memory company, alongside AI ecosystem integrations.',
+      ja: 'AI メモリ基盤を開発する企業にて、RAG の開発および従来のベクトル DB とは異なる Wiki 型データベースの設計・構築を担当。',
+      en: 'Worked on RAG pipelines and a non-vector, wiki-style knowledge database at an AI memory company, alongside AI ecosystem integrations.',
     },
     bullets: {
       ja: [
-        'RAG 検索・コンテキスト取得パイプラインの開発と、構造化知識を扱う Wiki 型データベースの構築',
+        'RAG によるコンテキスト検索の開発と、構造化知識を扱う Wiki 型データベースの構築',
         'ChatGPT プラグインや現在の AI エージェント / エコシステム周辺の連携基盤を整備',
       ],
       en: [
-        'Developed RAG retrieval workflows and a structured wiki-style database as an alternative to pure vector storage',
-        'Built ChatGPT plugins and integration tooling for the broader AI agent ecosystem',
+        'Built RAG retrieval workflows and a structured wiki-style database as an alternative to pure vector storage',
+        'Developed ChatGPT plugins and integration tooling for the broader AI agent ecosystem',
       ],
     },
     stack: ['TypeScript', 'Rust', 'Python', 'RAG', 'AI Ecosystem'],
   },
   {
-    phase: '02',
+    periodLabel: { ja: 'Web 実務への転身', en: 'Transition to Web' },
     role: {
-      ja: 'Web 開発（受託・チーム協働） — フロントエンド / DB 設計',
-      en: 'Web Development — Frontend & Database Design',
+      ja: 'Web アプリケーション開発 — フロントエンド / データベース設計',
+      en: 'Web Application Development — Frontend & Database Design',
     },
     summary: {
-      ja: '知人からの紹介をきっかけに Web 開発へ本格参入。TypeScript / React による Web サイト制作とデータベース設計を担当。',
-      en: 'Transitioned into commercial web development via referral, building TypeScript/React web applications and relational database schemas.',
+      ja: '知人からの誘いをきっかけにソフトウェア業界へ移り、TypeScript / React による Web サイト制作とデータベース設計を実務で担当。',
+      en: 'Entered commercial software engineering via referral, building TypeScript/React websites and relational database schemas.',
     },
     bullets: {
       ja: [
-        'TypeScript・React を用いた Web サイトおよびアプリケーションの設計・実装',
-        '要件に合わせたデータベース設計とバックエンド連携を担当',
+        'TypeScript・React を用いた Web サイトおよび Web アプリケーションの実装',
+        '要件整理からリレーショナルデータベースのテーブル設計・バックエンド連携まで担当',
       ],
       en: [
-        'Implemented production websites and web applications using TypeScript and React',
-        'Designed database schemas and backend data flows from client requirements',
+        'Implemented websites and web applications with TypeScript and React',
+        'Designed database schemas and data flows from client requirements',
       ],
     },
     stack: ['TypeScript', 'React', 'SQL', 'Database Design'],
   },
   {
-    phase: '01',
+    periodLabel: { ja: 'キャリア初期', en: 'Early Career' },
     role: {
-      ja: '建築設計 — 構造設計（型式認定）・実施設計（住宅 / 施設）',
-      en: 'Architectural Engineering — Structural Certification & Execution Design',
+      ja: 'ハウスメーカー — 構造設計（型式認定）・実施設計（住宅 / 施設）',
+      en: 'Housing Manufacturer — Structural Certification & Execution Design',
     },
     summary: {
-      ja: '構造設計と型式認定取得のための実験・計測・解析・申請文書作成を経験後、住宅・施設の実施設計（設備統合・現場調整）を担当。',
-      en: 'Started in structural design and type-certification testing/analysis, then moved to execution design for residential and care facilities.',
+      ja: '大学で建築を専攻したのちハウスメーカーに入社。構造設計・型式認定のための実験と Python データ解析を経験後、住宅・施設の実施設計を担当。',
+      en: 'Studied architecture at university and joined a housing manufacturer, working in structural certification testing/analysis and building execution design.',
     },
     bullets: {
       ja: [
-        '型式認定の取得に向けた構造実験・データ計測・Python によるデータ解析および申請ドキュメント作成',
-        '住宅設計からアパート・高齢者施設などの施設設計へ異動し、設備図面を含む統合・修正や現場打ち合わせを実施',
+        '型式認定の取得に向けた構造実験・データ計測・Python によるデータ解析および申請ドキュメント作成に従事',
+        '住宅の実施設計からアパート・高齢者施設などの施設設計へ異動し、設備図面を含む統合・図面修正や現場打ち合わせを担当',
       ],
       en: [
-        'Conducted structural certification experiments, data measurement, Python analysis, and regulatory documentation',
-        'Handled execution design for housing, apartments, and senior facilities—integrating MEP drawings and coordinating on-site',
+        'Conducted structural certification experiments, measurement, Python data analysis, and regulatory documentation',
+        'Handled execution design for houses, apartments, and senior care facilities—integrating MEP drawings and coordinating on-site',
       ],
     },
-    stack: ['Structural Design', 'Python (Data Analysis)', 'Jw_cad', 'Documentation'],
+    stack: ['Structural Design', 'Python', 'Jw_cad', 'Documentation'],
   },
 ];
 
@@ -187,27 +188,31 @@ export const uiText: Record<
       experience: string;
       stack: string;
       contact: string;
+      emailBtn: string;
+    };
+    hero: {
+      demoCta: string;
+      githubCta: string;
     };
     aria: {
       primaryNav: string;
       mobileNav: string;
       switchLanguage: string;
       toggleTheme: string;
-      filterGroup: string;
-      filterResultTemplate: string;
     };
     sections: {
+      workEyebrow: string;
       work: string;
+      workNote: string;
       archive: string;
+      experienceEyebrow: string;
       experience: string;
+      stackEyebrow: string;
       stack: string;
+      contactEyebrow: string;
       contact: string;
-    };
-    filters: {
-      all: string;
-      web: string;
-      systems: string;
-      ai: string;
+      contactLead: string;
+      caseStudyEyebrow: string;
     };
     actions: {
       copyEmail: string;
@@ -218,41 +223,46 @@ export const uiText: Record<
   }
 > = {
   ja: {
-    metaTitle: 'hude — Web Backend / Full-Stack Engineer',
+    metaTitle: 'hude — Web バックエンド / フルスタックエンジニア',
     metaDescription:
-      '建築設計から転身し、Web開発・AIメモリ開発の実務を経て TypeScript / Rust / Python で開発するエンジニア hude のポートフォリオ。',
+      'ハウスメーカー設計から転身し、Web開発・AIメモリ開発の実務を経て TypeScript / Rust / Python で開発するエンジニア hude のポートフォリオ。',
     nav: {
-      work: 'Work',
-      experience: 'Career',
-      stack: 'Stack',
-      contact: 'Contact',
+      work: '制作物',
+      experience: '経歴',
+      stack: '技術',
+      contact: '連絡先',
+      emailBtn: 'メール',
+    },
+    hero: {
+      demoCta: '公開アプリを見る: バスの旅帖 ↗',
+      githubCta: 'GitHub (@humandebri) ↗',
     },
     aria: {
       primaryNav: 'メインナビゲーション',
       mobileNav: 'セクション移動',
-      switchLanguage: '英語ページへ切り替え',
-      toggleTheme: '配色の切り替え',
-      filterGroup: 'カテゴリで制作物を絞り込む',
-      filterResultTemplate: '{count} 件表示',
+      switchLanguage: 'Switch to English',
+      toggleTheme: 'ダークモードの切り替え',
     },
     sections: {
-      work: 'Selected Work',
-      archive: 'Other Repositories',
-      experience: 'Background & Career',
-      stack: 'Technical Stack',
-      contact: 'Contact',
-    },
-    filters: {
-      all: 'All',
-      web: 'Web Product',
-      systems: 'Systems / Runtime',
-      ai: 'AI / Verify',
+      workEyebrow: '01 / WORK',
+      work: '主な制作物・公開 OSS',
+      workNote:
+        'すべて個人の自主開発および公開 OSS リポジトリです（ic-* は分散 Wasm 実行環境 Internet Computer 向けにストレージやランタイムを自作しているシリーズです）。',
+      archive: 'その他の公開リポジトリ',
+      experienceEyebrow: '02 / CAREER',
+      experience: '職務経歴・バックグラウンド',
+      stackEyebrow: '03 / STACK',
+      stack: '技術スタック',
+      contactEyebrow: '04 / CONTACT',
+      contact: '連絡先',
+      contactLead: 'カジュアル面談や選考のご連絡は、以下のメールアドレスまでお気軽にご連絡ください。',
+      caseStudyEyebrow: '技術解説 / CASE STUDY',
     },
     actions: {
-      copyEmail: 'Copy',
-      copiedEmail: 'Copied',
-      sendEmail: 'Send Email',
-      backToHome: '← 一覧へ戻る',
+      copyEmail: 'アドレスをコピー',
+      copiedEmail: 'コピーしました',
+      sendEmail: 'メールを送る',
+      backToHome: '← トップへ戻る',
     },
   },
   en: {
@@ -264,33 +274,38 @@ export const uiText: Record<
       experience: 'Career',
       stack: 'Stack',
       contact: 'Contact',
+      emailBtn: 'EMAIL',
+    },
+    hero: {
+      demoCta: 'LIVE APP: route-bus ↗',
+      githubCta: 'GITHUB (@humandebri) ↗',
     },
     aria: {
       primaryNav: 'Primary navigation',
       mobileNav: 'Section navigation',
-      switchLanguage: 'Switch to Japanese page',
+      switchLanguage: '日本語ページへ切り替え',
       toggleTheme: 'Toggle color theme',
-      filterGroup: 'Filter projects by category',
-      filterResultTemplate: 'Showing {count}',
     },
     sections: {
-      work: 'Selected Work',
-      archive: 'Other Repositories',
-      experience: 'Background & Career',
+      workEyebrow: '01 / WORK',
+      work: 'Selected Projects & Open Source',
+      workNote:
+        'All repositories below are independent personal projects and open-source releases (the ic-* series explores custom storage and edge runtimes on the Internet Computer Wasm runtime).',
+      archive: 'Other Public Repositories',
+      experienceEyebrow: '02 / CAREER',
+      experience: 'Career & Background',
+      stackEyebrow: '03 / STACK',
       stack: 'Technical Stack',
+      contactEyebrow: '04 / CONTACT',
       contact: 'Contact',
-    },
-    filters: {
-      all: 'All',
-      web: 'Web Product',
-      systems: 'Systems / Runtime',
-      ai: 'AI / Verify',
+      contactLead: 'Feel free to reach out by email for engineering roles or casual conversations.',
+      caseStudyEyebrow: 'TECHNICAL CASE STUDY',
     },
     actions: {
-      copyEmail: 'Copy',
+      copyEmail: 'Copy Email',
       copiedEmail: 'Copied',
       sendEmail: 'Send Email',
-      backToHome: '← Back to Index',
+      backToHome: '← Back to Overview',
     },
   },
 };
@@ -299,37 +314,37 @@ export const projects: Project[] = [
   {
     id: 'route-bus',
     name: 'バスの旅帖 (route-bus)',
-    year: '2026',
-    status: { ja: '公開中', en: 'Live' },
-    scope: { ja: 'Web Product / Data Pipeline', en: 'Web Product / Data Pipeline' },
-    category: 'web',
+    period: '2026.09–',
+    ownership: { ja: '個人開発', en: 'Personal Project' },
+    status: { ja: '本番公開中', en: 'Live' },
+    scope: { ja: 'Web アプリ / データパイプライン', en: 'Web App / Data Pipeline' },
     featured: true,
     summary: {
-      ja: '路線バスから停留所周辺の観光地を探す地図アプリ。自治体ごとに形式が異なる GTFS・観光データの名寄せと品質フィルタを Python で組み、Cloudflare Workers / D1 / R2 で配信しています。',
-      en: 'Sightseeing bus route map app. Combines a Python ingestion & quality-filtering pipeline for heterogeneous GTFS/municipal data with a TanStack Start + MapLibre frontend on Cloudflare.',
+      ja: '路線バスを起点に停留所周辺の観光地を探す地図 Web アプリ。自治体ごとに形式が異なる GTFS・観光データの収集・名寄せパイプラインを Python で構築し、Cloudflare Workers / D1 / R2 で配信しています。',
+      en: 'Sightseeing bus route map app. Pairs a Python data-cleaning pipeline for municipal & GTFS datasets with a TanStack Start + MapLibre frontend on Cloudflare Workers, D1, and R2.',
     },
     details: {
       ja: [
-        '距離 600m 内にあるだけの候補や期限切れ GTFS を機械的に除外し、公式アクセス情報・名称照合を掲載根拠に制限（661系統・2,259地点・12,434関連）',
-        '収集データ（build/collected）を直接 D1 へ投入せず、検証済みの公開スナップショットと分離。主屋・蔵・門などの細分化データを施設単位に統合',
-        '制約：全国の完全網羅・リアルタイム運行・徒歩経路案内は未対応（徒歩時間は直線距離÷70m/分の目安）',
+        '「半径 600m 以内」のような単純な距離結合では無関係な施設が混ざるため除外し、公式バス案内や名称照合で裏付けが取れた 661 系統・2,259 地点（停留所と観光地の紐づけ 12,434 件）のみを掲載',
+        '文化財データで主屋・蔵・門・塀に分かれて登録される地点を施設単位に統合し、検証済みのスナップショットだけを本番 DB（D1）へ投入する運用に分離',
+        '割り切った範囲：全国の完全網羅・リアルタイム運行・徒歩ルート案内は扱わず、徒歩時間は直線距離（70m/分）の目安として明示',
       ],
       en: [
-        'Filters out proximity-only matches (600m) and expired GTFS feeds, requiring official transit/name evidence across 661 routes and 2,259 spots',
-        'Separates raw collected data from validated published snapshots before loading into D1/R2 and generating Tippecanoe vector tiles',
-        'Current scope limits: no realtime bus tracking, turn-by-turn walking routes, or full nationwide coverage',
+        'Rejected naive 600m radius matching due to false positives; curates 661 routes, 2,259 spots, and 12,434 verified stop-to-spot links backed by official transit guides',
+        'Consolidates fragmented heritage entries (main house, gate, storehouse) into single facilities and isolates validated snapshots before D1 ingestion',
+        'Explicit scope limits: no realtime bus locations, turn-by-turn walking routes, or full nationwide coverage',
       ],
     },
     stack: ['TypeScript', 'TanStack Start', 'React', 'MapLibre', 'Cloudflare Workers', 'D1 / R2', 'Python'],
     links: [
       {
-        label: { ja: '技術解説を読む', en: 'Case Study' },
+        label: { ja: '技術解説を読む', en: 'Read Case Study' },
         href: '/work/route-bus/',
         primary: true,
         internal: true,
       },
       {
-        label: { ja: 'Live Demo', en: 'Live Demo' },
+        label: { ja: '公開サイト', en: 'Live App' },
         href: 'https://route-bus.dreamvault.workers.dev',
       },
       {
@@ -341,31 +356,31 @@ export const projects: Project[] = [
   {
     id: 'ic-sqlite-vfs',
     name: 'ic-sqlite-vfs',
-    year: '2026',
-    status: { ja: 'crates.io v2.3.0 保守中', en: 'Maintained (v2.3.0)' },
-    scope: { ja: 'Storage / Rust OSS', en: 'Storage / Rust OSS' },
-    category: 'systems',
+    period: '2026.05–',
+    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
+    status: { ja: 'crates.io v2.3.0 保守中', en: 'crates.io v2.3.0' },
+    scope: { ja: 'ストレージ基盤 / Rust クレート', en: 'Storage Engine / Rust Crate' },
     featured: true,
     summary: {
-      ja: 'POSIX や WASI ファイル層を使わず、SQLite の論理ページを Wasm の永続仮想メモリへ直接読み書きする Rust 製 sqlite3_vfs。crates.io に公開し、2.x 系の互換契約を維持しています。',
-      en: 'Custom Rust sqlite3_vfs that maps SQLite pages directly onto persistent Wasm virtual memory without POSIX/WASI filesystems. Published on crates.io with an active 2.x stability contract.',
+      ja: 'POSIX や WASI のファイルシステム層を挟まず、SQLite のページ読み書きを Wasm の永続仮想メモリへ直接つなぐカスタム sqlite3_vfs。crates.io に公開し、2.x 系の互換性を維持しています。',
+      en: 'Custom Rust sqlite3_vfs connecting SQLite pager reads and writes directly to persistent Wasm virtual memory without POSIX/WASI filesystems. Published and maintained on crates.io.',
     },
     details: {
       ja: [
-        'v2.0 で従来の分割ページマップ（v6）からインプレース配置（v8）へ刷新し、ページテーブル読み取りキャッシュを廃止して構造を単純化',
-        'public API 表面をスナップショット（PUBLIC_API_2_0.snapshot）と CI スクリプトで機械検査し、破壊的変更を防止',
-        '制約：v6 からの直接アップグレードは非対応（要エクスポート/再インポート）。MemoryId の確保・永続管理は呼び出し側の責務',
+        'v1 系の分割ページマップ方式はキャッシュ管理が複雑になったため、v2.0 で連続領域へのインプレース配置へ設計を刷新し、読み取りキャッシュ自体を不要化',
+        '公開 API の一覧をスナップショット化して CI で自動比較し、マイナー更新で破壊的変更が混入しない仕組みを運用',
+        '制約の明示：旧レイアウトからの直接インプレース移行は非対応（エクスポート/再インポートが必要）。メモリ領域 ID の固定管理は呼び出し側の責務として分離',
       ],
       en: [
-        'Redesigned storage layout in v2.0 from segmented page-maps (v6) to in-place layout (v8), removing the page-table read cache',
-        'Tracks all public Rust API items via PUBLIC_API_2_0.snapshot and automated CI checks under a strict 2.x semver contract',
-        'Trade-offs: no direct in-place v6→v8 upgrade path; callers own MemoryId allocation across upgrades',
+        'Simplified storage architecture in v2.0 by replacing segmented page-maps with contiguous in-place storage, eliminating the page-table read cache',
+        'Locks the public Rust API surface in a snapshot checked in CI to prevent accidental breaking changes across 2.x releases',
+        'Documented trade-offs: no direct v6→v8 in-place migration; callers own persistent MemoryId assignment across upgrades',
       ],
     },
-    stack: ['Rust', 'SQLite C API', 'Wasm', 'crates.io'],
+    stack: ['Rust', 'SQLite C API', 'WebAssembly', 'crates.io'],
     links: [
       {
-        label: { ja: '技術解説を読む', en: 'Case Study' },
+        label: { ja: '技術解説を読む', en: 'Read Case Study' },
         href: '/work/ic-sqlite-vfs/',
         primary: true,
         internal: true,
@@ -383,23 +398,23 @@ export const projects: Project[] = [
   {
     id: 'cad',
     name: 'CAD',
-    year: '2026',
+    period: '2026.09–',
+    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
     status: { ja: 'Schema 0.3 開発中', en: 'Active (Schema 0.3)' },
-    scope: { ja: 'Domain Tooling / Rust', en: 'Domain Tooling / Rust' },
-    category: 'systems',
+    scope: { ja: '2D 製図ツール / Rust', en: '2D Drafting Tool / Rust' },
     featured: true,
     summary: {
-      ja: '建築の実施設計で図面修正や設備統合の差分管理に苦労した経験から作った、Jw_cad 風の Git-native 2D 製図ツール。バイナリではなく NDJSON / TOML を正本とし、人間と AI の双方が安全に編集・Git レビューできます。',
-      en: 'Git-native 2D architectural drafting tool born from real execution-design pain with binary CAD diffs. Uses schema-validated NDJSON/TOML as source of truth for both humans and coding agents.',
+      ja: '建築の実施設計で図面修正や設備統合の差分確認に苦労した原体験から開発している、Jw_cad 風の Git-native 2D 製図ツール。バイナリではなくテキスト（NDJSON / TOML）を正本とし、人間と AI が同じ図面を編集・Git レビューできます。',
+      en: 'Git-native 2D drafting tool inspired by real pain managing binary drawing revisions during architectural execution design. Uses schema-validated NDJSON/TOML so both humans and coding agents can edit and diff drawings in Git.',
     },
     details: {
       ja: [
-        'ADR で責務を明確化：アプリ内 LLM やクラウド同期は持たず、共有・復元は Git に委譲。BIM/3D ではなく Jw_cad 文化の 2D 幾何プリミティブに限定',
-        'トランザクション編集（Undo/Redo・レイヤー権限・fillet / chamfer / stretch）と JWW 境界入出力、スタイル付き PDF / SVG 出力を実装',
+        'スコープの切り分け（ADR）：BIM/3D やクラウド同期・アプリ内 LLM は作らず、Jw_cad 文化の 2D 幾何プリミティブ編集・検査・描画に絞り、共有と履歴管理は Git に委譲',
+        'Undo/Redo 付きトランザクション編集（fillet / chamfer / stretch / scale 等）、JWW 入出力、スタイル付き SVG / PDF 出力を実装',
       ],
       en: [
-        'Strict ADR boundaries: no embedded LLM or cloud sync (delegated to Git); focused on Jw_cad-style 2D primitives rather than BIM/3D',
-        'Transactional geometry editor (Undo/Redo, snapping, fillet/chamfer/stretch), JWW boundary import/export, and styled PDF/SVG output',
+        'Scoped via ADR: omits BIM/3D, cloud sync, and built-in LLMs—focusing strictly on 2D primitives while delegating history and collaboration to Git',
+        'Implements transactional geometry editing (Undo/Redo, fillet, chamfer, stretch, scale), JWW boundary import/export, and styled SVG/PDF output',
       ],
     },
     stack: ['Rust', 'NDJSON / TOML', 'SVG / PDF', 'JWW'],
@@ -413,38 +428,38 @@ export const projects: Project[] = [
     image: {
       src: '/images/cad-preview.png',
       alt: {
-        ja: 'CAD ツールで生成した 2D 建築図面の SVG/PDF 出力プレビュー',
-        en: '2D architectural drawing SVG/PDF output generated by the CAD tool',
+        ja: 'CAD エンジンの受け入れテスト図形（寸法線・ハッチング・円弧・建具記号）の SVG/PDF 出力',
+        en: 'Acceptance test output (1:50) rendered to SVG/PDF showing dimensions, hatching, arcs, and door symbols',
       },
       caption: {
-        ja: '実際の出力例：NDJSON/TOML 正本からレンダリングした 2D 建築図面（SVG / PDF）',
-        en: 'Actual output: 2D architectural drawing rendered from NDJSON/TOML source (SVG / PDF)',
+        ja: '受け入れテスト出力（1:50）：NDJSON/TOML 正本から描画した寸法線・ハッチング・円弧・建具記号の SVG / PDF',
+        en: 'Acceptance test render (1:50): dimensions, hatching, arcs, and door swings generated from NDJSON/TOML source',
       },
     },
   },
   {
     id: 'ic-cell',
     name: 'ic-cell',
-    year: '2026',
+    period: '2026.11–',
+    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
     status: { ja: 'プロトタイプ', en: 'Prototype' },
-    scope: { ja: 'Stateful Edge Runtime', en: 'Stateful Edge Runtime' },
-    category: 'systems',
+    scope: { ja: 'ステートフル実行基盤', en: 'Stateful Runtime' },
     featured: true,
     summary: {
-      ja: '自作クレート ic-sqlite-vfs を実戦利用するために構築した、セルフホスト型 Durable Objects ランタイム。オフチェーン実行環境（celld）と分散永続ストレージを組み合わせています。',
-      en: 'Self-hosted Durable Objects runtime built to put ic-sqlite-vfs to work—pairing off-chain cell execution (celld) with consensus-backed SQLite persistence.',
+      ja: '自作した ic-sqlite-vfs を実際のランタイムから使って検証するために構築した、セルフホスト型 Durable Objects 基盤。オフチェーン実行環境（celld）と分散 SQLite 永続化を組み合わせています。',
+      en: 'Self-hosted Durable Objects runtime prototype built as a real consumer of ic-sqlite-vfs, pairing off-chain cell execution (celld) with persistent SQLite storage.',
     },
     details: {
       ja: [
-        'celld（Single-writer / SQLite）と ic-sqlite-vfs（直列 update / ページ永続化）の共通構造に着目し、計算層と永続層を分離',
-        'ic-sqlite-vfs のインターフェース設計を別システムから利用することで、抽象化の妥当性を検証',
+        'celld の単一ライター実行モデルと SQLite のページ単位永続化を組み合わせ、実行場所と状態の保存先を分離',
+        '自作ライブラリ（ic-sqlite-vfs）を別プロダクトから呼び出すことで、公開 API の使い勝手と境界を検証',
       ],
       en: [
-        'Aligns celld single-writer execution with ic-sqlite-vfs page persistence to decouple compute location from state durability',
-        'Serves as a real consumer validating ic-sqlite-vfs public API ergonomics',
+        'Pairs single-writer cell execution with page-level SQLite persistence to decouple compute hosts from durable state',
+        'Validates ic-sqlite-vfs API ergonomics from a downstream runtime consumer',
       ],
     },
-    stack: ['Rust', 'SQLite', 'Durable Objects', 'Wasm'],
+    stack: ['Rust', 'SQLite', 'Durable Objects', 'WebAssembly'],
     links: [
       {
         label: { ja: 'GitHub', en: 'GitHub' },
@@ -456,26 +471,26 @@ export const projects: Project[] = [
   {
     id: 'ic-hono',
     name: 'ic-hono',
-    year: '2026',
+    period: '2026.05–',
+    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
     status: { ja: 'v1 preview (0.2.0)', en: 'v1 preview (0.2.0)' },
-    scope: { ja: 'Edge Runtime Kernel', en: 'Edge Runtime Kernel' },
-    category: 'systems',
+    scope: { ja: 'Web 標準エッジランタイム', en: 'Edge Runtime Kernel' },
     featured: true,
     summary: {
-      ja: 'QuickJS と Rust/Wasm で Hono の app.fetch() を動かす Worker 互換ランタイムカーネル。サポート範囲と非対応 API を仕様として切り分けて実装しています。',
-      en: 'QuickJS + Rust/Wasm runtime kernel for running bundled Hono apps with an explicitly scoped Fetch/Crypto/Cache Web Standards subset.',
+      ja: 'QuickJS と Rust/Wasm を組み合わせ、Web フレームワーク Hono（app.fetch）を Wasm コンテナ上で動かす Worker 互換ランタイム。対応 API と非対応範囲を仕様として明示して設計しています。',
+      en: 'QuickJS + Rust/Wasm runtime kernel capable of running bundled Hono applications over an explicitly scoped Web Standards (Fetch/Crypto/Cache) subset.',
     },
     details: {
       ja: [
-        'Request / Response / Headers / URL / crypto.subtle（SHA-256・HMAC）/ Cache API サブセットを 4 クレート構成で実装',
-        '非対応範囲を明示：Streams、DOM API、Node.js コアモジュール、Cloudflare Workers 完全互換は v1 preview 対象外',
+        'Request / Response / Headers / URL / Web Crypto（SHA-256・HMAC）/ Cache API サブセットを Rust ↔ QuickJS ブリッジで実装し、バンドルのロールバックに対応',
+        '非対応範囲の明示：Streams、DOM API、Node.js コアモジュールは v1 preview の対象外として切り分け',
       ],
       en: [
-        'Modularized into 4 crates implementing Fetch, Web Crypto (SHA-256/HMAC), Cache subset, and durable bundle rollback',
-        'Explicitly scoped: Streams, DOM APIs, and Node.js core modules are out of scope for v1 preview',
+        'Implements Fetch, Web Crypto (SHA-256/HMAC), and Cache subsets across 4 modular Rust crates with bundle rollback support',
+        'Explicitly excludes Streams, DOM APIs, and Node.js core modules from the v1 preview contract',
       ],
     },
-    stack: ['Rust', 'TypeScript', 'Hono', 'QuickJS', 'Wasm'],
+    stack: ['Rust', 'TypeScript', 'Hono', 'QuickJS', 'WebAssembly'],
     links: [
       {
         label: { ja: 'GitHub', en: 'GitHub' },
@@ -487,23 +502,23 @@ export const projects: Project[] = [
   {
     id: 'formal-verify',
     name: 'formal-verify',
-    year: '2026',
+    period: '2026.11–',
+    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
     status: { ja: 'v0.6.0 / CI 運用中', en: 'v0.6.0 / CI' },
-    scope: { ja: 'AI Agent Tooling / Formal Methods', en: 'AI Agent Tooling / Formal Methods' },
-    category: 'ai',
+    scope: { ja: '形式検証 CLI / AI エージェント連携', en: 'Formal Verification CLI' },
     featured: true,
     summary: {
-      ja: 'AI コーディングエージェントが生成した設計やコードの正当性を、Z3 / cvc5・Quint・Verus・Kani・Lean 4 で反例駆動検証するための Python オーケストレーター。',
-      en: 'Zero-dependency Python orchestrator letting coding agents run Z3/cvc5, Quint, Verus, Kani, and Lean 4 in a counterexample-driven loop.',
+      ja: 'AI が生成したコードや設計のバグを反例駆動で潰すため、Z3 / cvc5・Quint・Verus・Kani・Lean 4 を単一 CLI から呼び出して検証記録を残す Python ツール。建築時代の「型式認定」の検証文化を着想源にしています。',
+      en: 'Zero-dependency Python CLI uniting Z3/cvc5, Quint, Verus, Kani, and Lean 4 so coding agents can verify invariants and record audit evidence.',
     },
     details: {
       ja: [
-        '外部 Python 依存ゼロ。全実行の入力・ログの SHA256 とツールバージョンを構造化 JSON エビデンスとして保存',
-        '終了コード 0 を「ツールが失敗を報告しなかった（clean）」と定義し、証明成功と混同しない設計。Lean の sorry / 未信頼公理も検出',
+        '外部 Python 依存ゼロ。実行ごとに入力と出力ログの SHA256 ハッシュ・検証器バージョンを JSON で保存し、再現性を確保',
+        '終了コード 0 を「証明完了」ではなく「ツールが違反を報告しなかった（clean）」と厳密に定義し、Lean の sorry 残存や未信頼公理をエラーとして検出',
       ],
       en: [
-        'Zero external Python dependencies; saves structured JSON evidence with SHA256 hashes and tool versions for every run',
-        'Carefully distinguishes clean exit from full proof and rejects Lean sorry or untrusted axioms in CI',
+        'Zero external Python dependencies; records SHA256 hashes, stdout/stderr, and prover versions in structured JSON',
+        'Distinguishes clean runs from full proofs and flags Lean sorry usage or untrusted axioms in CI',
       ],
     },
     stack: ['Python', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
@@ -518,14 +533,14 @@ export const projects: Project[] = [
   {
     id: 'ic-imajev',
     name: 'ic-imajev',
-    year: '2026',
+    period: '2026.10–',
+    ownership: { ja: '個人 OSS (Apache-2.0)', en: 'Personal OSS (Apache-2.0)' },
     status: { ja: '実験公開中', en: 'Experimental' },
-    scope: { ja: 'Quantized Inference', en: 'Quantized Inference' },
-    category: 'ai',
+    scope: { ja: '量子化推論ランタイム', en: 'Quantized Inference' },
     featured: false,
     summary: {
-      ja: 'INT8 量子化 4B 意思決定モデル（Qwen3.5-4B + LoRA）の Rust/Wasm 推論ランタイムと React Web Worker プレイグラウンド。',
-      en: 'Rust/Wasm inference runtime for an INT8-quantized 4B text decision model with Python client and React Web Worker playground.',
+      ja: 'INT8 量子化した 4B 意思決定モデル（Qwen3.5-4B + LoRA）を Rust/Wasm で推論するランタイムと React Web Worker プレイグラウンド。',
+      en: 'Rust/Wasm inference runtime for an INT8-quantized 4B decision model with a Python client and React Web Worker playground.',
     },
     details: { ja: [], en: [] },
     stack: ['Rust', 'Wasm', 'Python', 'React'],
@@ -544,10 +559,10 @@ export const projects: Project[] = [
   {
     id: 'ic-embeddings',
     name: 'ic-embeddings',
-    year: '2026',
+    period: '2026.10–',
+    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
     status: { ja: '公開中', en: 'Published' },
-    scope: { ja: 'Text Embeddings', en: 'Text Embeddings' },
-    category: 'ai',
+    scope: { ja: '多言語テキスト埋め込み', en: 'Text Embeddings' },
     featured: false,
     summary: {
       ja: '384次元の多言語テキスト埋め込みベクトルを Rust/Wasm 上でサーバーレス推論するエンジン。',
@@ -565,10 +580,10 @@ export const projects: Project[] = [
   {
     id: 'ic-native-client',
     name: 'ICNativeClient',
-    year: '2026',
-    status: { ja: 'OSS (★2)', en: 'OSS (★2)' },
-    scope: { ja: 'Swift Package', en: 'Swift Package' },
-    category: 'systems',
+    period: '2026.06–',
+    ownership: { ja: '個人 OSS (MIT)', en: 'Personal OSS (MIT)' },
+    status: { ja: '公開中', en: 'Published' },
+    scope: { ja: 'Swift パッケージ', en: 'Swift Package' },
     featured: false,
     summary: {
       ja: 'iOS / macOS ネイティブアプリから分散 Wasm サービスを呼び出すための Swift Package。',
@@ -595,72 +610,72 @@ export const caseStudies: Record<string, CaseStudy> = {
       en: 'Nationwide Sightseeing Bus Map — Data Quality Pipeline & Edge Delivery',
     },
     meta: [
-      { label: { ja: 'Role', en: 'Role' }, value: { ja: '設計・データ基盤・フロント/バックエンド一貫実装', en: 'Solo End-to-End (Data Pipeline, Backend, UI)' } },
-      { label: { ja: 'Scale', en: 'Scale' }, value: { ja: '661 系統 / 2,259 地点 / 12,434 関連', en: '661 routes / 2,259 spots / 12,434 links' } },
-      { label: { ja: 'Stack', en: 'Stack' }, value: { ja: 'TanStack Start, React, TypeScript, MapLibre, Workers / D1 / R2, Python', en: 'TanStack Start, React, TypeScript, MapLibre, Workers / D1 / R2, Python' } },
-      { label: { ja: 'Status', en: 'Status' }, value: { ja: '初回公開中（2026-09-27〜）', en: 'Live since 2026-09-27' } },
+      { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人開発（データ収集基盤・バックエンド・地図 UI まで単独実装）', en: 'Personal Project — Solo End-to-End (Data Pipeline, Backend, UI)' } },
+      { label: { ja: 'データ規模', en: 'Dataset Scale' }, value: { ja: '661 系統 / 2,259 地点 / 停留所と観光地の紐づけ 12,434 件', en: '661 routes / 2,259 spots / 12,434 verified stop-to-spot links' } },
+      { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python', en: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python' } },
+      { label: { ja: '公開状況', en: 'Status' }, value: { ja: '公開中（2026年9月〜）', en: 'Live since September 2026' } },
     ],
     sections: [
       {
         heading: { ja: '01 / 解きたかった課題', en: '01 / Problem' },
         paragraphs: {
           ja: [
-            '車なしで地方を観光するとき、「どの路線バスに乗れば、どの停留所周辺にどんな見どころがあるか」を横断して調べるのが難しく、自治体の PDF や点在する GTFS を行き来する必要がありました。',
-            '路線を起点に停留所と周辺観光地を地図上で直感的に辿れる Web アプリを作るため、データ収集から地図配信までを設計しました。',
+            '車を使わずに地方を観光するとき、「どの路線バスに乗れば、どの停留所の近くにどんな見どころがあるか」を横断して調べる手段が乏しく、自治体の観光 PDF とバス事業者の時刻表・GTFS を個別に行き来する必要がありました。',
+            '出発地から目的地への乗換検索ではなく、「路線そのものを地図上で選び、沿線の停留所と観光スポットを辿れる Web アプリ」を目指して開発しました。',
           ],
           en: [
             'Exploring regional Japan by local bus requires cross-referencing scattered municipal PDFs and GTFS feeds to see which stops actually connect to worthwhile spots.',
-            'I built a map-first web app centered on bus routes rather than point-to-point transit search.',
+            'Rather than another point-to-point transit planner, I built a route-first map application for discovering sightseeing spots along local bus lines.',
           ],
         },
       },
       {
-        heading: { ja: '02 / データ品質で苦労した点と判断', en: '02 / Data Pipeline Decisions & Trade-offs' },
+        heading: { ja: '02 / 失敗したアプローチとデータ品質の判断', en: '02 / What Failed & Key Design Decisions' },
         bullets: {
           ja: [
-            '単純な距離ベース結合の失敗：当初、停留所から半径 600m 以内のスポットを機械的に紐づけると、実際には関係ない施設やノイズが大量に混入しました。そのため距離のみの候補と期限切れ/開始前 GTFS を除外し、公式の乗車・車窓選定、停留所名照合、公式バスアクセス情報を掲載根拠に絞りました。',
-            '粒度バラつきの統合：文化財データなどでは同じ敷地の主屋・蔵・門・塀が別地点として登録されるため、出典と位置を確認して施設単位に統合しています。',
-            '本番データ保護の分離設計：収集候補（build/collected）を直接 D1 へ入れず、検証済みの公開候補（build/published）と分離。ローカルプレビュー用の .wrangler/organized-preview/v3 を本番・既定状態と切り離し、何度でも安全に再投入できるようにしました。',
+            '単純な距離マッチングの失敗：最初は「停留所から半径 600m 以内のスポット」を機械的に紐づけましたが、バス観光と無関係な施設やノイズが大量に混入して使い物になりませんでした。そこで距離だけの自動採用をやめ、公式の乗車・車窓ガイド、停留所名との一致、公式のバスアクセス案内があるものに掲載条件を絞り、期限切れ・開始前の GTFS も除外しました。',
+            '細分化された文化財データの名寄せ：自治体や文化財データでは、同じ敷地内の「主屋・蔵・門・塀」が別々の地点として登録されていることが多く地図上で重複するため、出典と座標を照合して1つの施設単位に統合しました。',
+            '生データと本番 DB の分離：収集直後の候補（build/collected）を直接 Cloudflare D1 に流し込まず、検証を通過した公開候補（build/published）だけを投入する2段構成にしました。ローカル検証用の D1/R2 保存先も本番・既定環境と分離し、安全に再投入できるようにしています。',
           ],
           en: [
-            'Rejected naive 600m radius matching: pure proximity produced too many irrelevant spots. Restricted inclusion to official route guides, stop-name matching, and official bus-access references while filtering expired/future GTFS feeds.',
-            'Entity consolidation: merged fragmented heritage records (main house, gate, wall, storehouse) into single visitable facilities using source and coordinate verification.',
-            'Safe staging boundary: never loads raw collected candidates directly into D1; separates published snapshots and uses a dedicated local wrangler state directory for idempotent reloads.',
+            'Rejected naive 600m radius matching: pure proximity produced too many irrelevant spots. Restricted inclusion to official route guides, stop-name matches, and official bus-access references while filtering expired/future GTFS feeds.',
+            'Facility consolidation: merged fragmented heritage entries (main house, gate, wall, storehouse) into single visitable facilities using source and coordinate verification.',
+            'Staged ingestion: raw collected candidates (build/collected) never load directly into D1; only validated snapshots (build/published) ship, with isolated local preview state.',
           ],
         },
       },
       {
-        heading: { ja: '03 / アーキテクチャとライセンス管理', en: '03 / Architecture & Licensing' },
+        heading: { ja: '03 / 配信アーキテクチャと出典管理', en: '03 / Delivery Architecture & Attribution' },
         bullets: {
           ja: [
-            'Python + Tippecanoe でベクタータイルとブラウザ配信用スナップショットを生成し、Cloudflare R2 / D1 + Workers（TanStack Start）で配信。',
-            '元データ・収集記録・公開候補のディレクトリ責務を明確化し、自治体・GTFS・写真ごとの個別利用条件を保持したまま統合データを ODbL として整理。',
+            'Python パイプラインと Tippecanoe でベクタータイルと配信用スナップショットを事前生成し、Cloudflare R2 / D1 + Workers（TanStack Start + MapLibre GL）で軽量に配信しています。',
+            '自治体オープンデータ・GTFS・写真ごとに利用条件が異なるため、出典ごとのライセンス記録を保持したうえで統合データを ODbL として整理しています。',
           ],
           en: [
-            'Generates vector tiles via Python + Tippecanoe and serves them with TanStack Start + MapLibre on Cloudflare Workers, D1, and R2.',
-            'Preserves per-source municipal/GTFS/photo licensing terms alongside derived ODbL dataset links.',
+            'Pre-builds vector tiles with Python + Tippecanoe and serves the app via TanStack Start + MapLibre GL on Cloudflare Workers, D1, and R2.',
+            'Tracks per-source municipal, GTFS, and photo attribution terms alongside ODbL-licensed derived relations.',
           ],
         },
       },
       {
-        heading: { ja: '04 / 現在の制約と今後の課題', en: '04 / Known Limitations' },
+        heading: { ja: '04 / 現在の制約と今後の課題', en: '04 / Known Limitations & Next Steps' },
         bullets: {
           ja: [
-            '全国の完全網羅、徒歩ルートの経路検索、リアルタイム運行情報、乗換検索は未対応（徒歩時間は直線距離÷70m/分の目安）。',
-            '線形未取得の 17 系統は検索と公式案内リンクのみの対応。',
-            '2026-10-02 に整理した 661 系統・2,259 地点のデータセットの本番移行が次の作業項目。',
+            '全国の完全網羅、道路に沿った徒歩ルート計算、リアルタイムのバス位置情報、乗換検索には対応していません（徒歩時間は直線距離を分速 70m で割った目安表示）。',
+            'バス路線の線形データが公開されていない 17 系統は、地図上の路線描画を省き、検索と公式案内リンクのみ対応しています。',
+            '整理済みの 661 系統・2,259 地点スナップショットへの本番データ更新が次のマイルストーンです。',
           ],
           en: [
-            'Does not cover real-time arrivals, turn-by-turn walking routes, or multi-leg transfers (walking time is estimated from straight-line distance at 70m/min).',
-            '17 routes lacking polyline geometry fall back to search and official links.',
-            'Next step: migrating the latest curated 661-route snapshot to the live production deployment.',
+            'Out of scope: real-time bus tracking, turn-by-turn walking routes, and transfer planning (walking times use a 70m/min straight-line estimate).',
+            '17 routes without public polyline geometry fall back to text search and official guide links.',
+            'Next step: promoting the latest curated 661-route snapshot to the production D1/R2 environment.',
           ],
         },
       },
     ],
     links: [
-      { label: { ja: 'Live Demo', en: 'Live Demo' }, href: 'https://route-bus.dreamvault.workers.dev', primary: true },
-      { label: { ja: 'GitHub', en: 'GitHub' }, href: 'https://github.com/humandebri/route-bus' },
+      { label: { ja: '公開サイトを開く', en: 'Open Live App' }, href: 'https://route-bus.dreamvault.workers.dev', primary: true },
+      { label: { ja: 'GitHub リポジトリ', en: 'GitHub Repository' }, href: 'https://github.com/humandebri/route-bus' },
     ],
   },
   'ic-sqlite-vfs': {
@@ -668,93 +683,93 @@ export const caseStudies: Record<string, CaseStudy> = {
     projectId: 'ic-sqlite-vfs',
     title: 'ic-sqlite-vfs',
     subtitle: {
-      ja: 'Wasm 永続仮想メモリ向けカスタム SQLite VFS の設計と 2.x 互換保守',
-      en: 'Designing a Custom SQLite VFS in Rust for Persistent Wasm Memory',
+      ja: 'Wasm 永続仮想メモリ向けカスタム SQLite VFS の設計刷新と 2.x 互換保守',
+      en: 'Designing & Maintaining a Custom Rust SQLite VFS for Persistent Wasm Memory',
     },
     meta: [
-      { label: { ja: 'Role', en: 'Role' }, value: { ja: '設計・実装・リリース保守（OSS）', en: 'Author & Maintainer (OSS)' } },
-      { label: { ja: 'Release', en: 'Release' }, value: { ja: 'crates.io v2.3.0 / 2.x 互換契約', en: 'crates.io v2.3.0 / 2.x Stability Contract' } },
-      { label: { ja: 'Stack', en: 'Stack' }, value: { ja: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly', en: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly' } },
-      { label: { ja: 'Used In', en: 'Used In' }, value: { ja: 'ic-cell (Durable Objects ランタイム)', en: 'ic-cell (Durable Objects runtime)' } },
+      { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人 OSS（Apache-2.0 / 設計・実装・crates.io リリース保守）', en: 'Personal OSS (Apache-2.0) — Author & Maintainer' } },
+      { label: { ja: '公開バージョン', en: 'Release' }, value: { ja: 'crates.io v2.3.0（2.x 互換性契約を運用中）', en: 'crates.io v2.3.0 (active 2.x stability contract)' } },
+      { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)', en: 'Rust, SQLite C API (sqlite3_vfs), WebAssembly (Internet Computer)' } },
+      { label: { ja: '利用先', en: 'Downstream Use' }, value: { ja: 'ic-cell（セルフホスト Durable Objects 基盤）のストレージ層として利用', en: 'Storage backend for ic-cell (self-hosted Durable Objects runtime)' } },
     ],
     sections: [
       {
         heading: { ja: '01 / 解きたかった課題', en: '01 / Problem' },
         paragraphs: {
           ja: [
-            'Wasm コンテナ（Internet Computer Canister）上で SQLite を使う際、POSIX ファイルシステムをエミュレートするレイヤー（WASI / stable-fs / wasi2ic）を挟むと依存が重くなり、アップグレード時の永続性やページ管理の見通しが悪くなります。',
-            'そこで POSIX ファイル層を一切使わず、SQLite の pager からカスタム sqlite3_vfs 経由で永続仮想メモリ（VirtualMemory）の固定オフセットへ直接読み書きするクレートを Rust で実装しました。',
+            '分散 Wasm 実行環境（Internet Computer の Canister）上で SQLite を動かす際、POSIX ファイルシステムを模倣する中間レイヤー（WASI / stable-fs 等）を挟むと依存関係が増え、コード更新（アップグレード）時のメモリ永続性やページ配置の見通しが悪くなります。',
+            'SQLite が本来必要としているのは汎用ファイルシステムではなく「ページ単位の読み書きとロック制御」であるため、POSIX 層を一切持たず SQLite の pager から永続仮想メモリ（VirtualMemory）の固定オフセットへ直接読み書きする sqlite3_vfs を Rust で実装しました。',
           ],
           en: [
-            'Running SQLite inside persistent Wasm canisters via POSIX/WASI filesystem emulation adds layers of indirection and dependency complexity.',
-            'I wrote a Rust sqlite3_vfs that connects SQLite’s pager directly to fixed offsets in persistent virtual memory without POSIX, WASI files, or stable-fs.',
+            'Running SQLite inside persistent Wasm containers through POSIX/WASI filesystem emulation introduces extra dependencies and obscures how pages persist across module upgrades.',
+            'Because SQLite’s pager fundamentally needs page-addressed reads/writes rather than full POSIX semantics, I implemented a custom Rust sqlite3_vfs that writes logical pages directly to fixed offsets in persistent virtual memory.',
           ],
         },
       },
       {
-        heading: { ja: '02 / v2.0 での設計刷新（失敗・見直しから学んだこと）', en: '02 / v2.0 Architecture Overhaul' },
+        heading: { ja: '02 / v2.0 での設計やり直し（分割マップから連続配置へ）', en: '02 / v2.0 Redesign: Dropping Segmented Page Maps' },
         bullets: {
           ja: [
-            '分割ページマップ（v6）の複雑さを捨て、インプレース配置（v8）へ刷新：v1 系で使っていた分割ページマップ方式はキャッシュ整合性や管理テーブルの複雑さを招いたため、v2.0 で db_base_offset 直後に SQLite イメージを連続配置する v8 レイアウトへ切り替え、ページテーブル読み取りキャッシュ（invalidate_read_cache）ごと廃止しました。',
-            '依存の最小化：最小限の MemoryManager 互換フォークをクレートに同梱することで、利用側が ic-stable-structures に直接依存せずに SQLite 永続化を導入できるようにしました。',
+            '初期設計の反省と刷新：v1 系では「分割ページマップ（v6 レイアウト）」とページテーブルの読み取りキャッシュを持っていましたが、キャッシュ無効化（invalidate_read_cache）や間接参照の複雑さが保守上の負担になっていました。v2.0 では思い切ってレイアウトを刷新し、基準オフセット（db_base_offset）直後に SQLite イメージをインプレース配置する v8 レイアウトへ移行してキャッシュ機構自体を削除しました。',
+            '利用側の依存削減：最小限の MemoryManager 互換レイヤーをクレート内に同梱し、利用側プロジェクトが ic-stable-structures へ直接依存しなくても導入できる構成に整理しました。',
           ],
           en: [
-            'Replaced segmented page-maps (v6) with an in-place layout (v8): the older segmented mapping required a page-table read cache and extra indirection. v2.0 stores the SQLite image contiguously after db_base_offset and deletes the read cache entirely.',
-            'Reduced consumer coupling by shipping a minimal MemoryManager-compatible layer so callers do not need a direct ic-stable-structures dependency.',
+            'Replaced segmented page-maps (v6) with contiguous in-place storage (v8): v1 relied on a page-map table and read cache whose invalidation added complexity. v2.0 stores the SQLite image directly after db_base_offset and removes the read cache altogether.',
+            'Bundled a minimal MemoryManager-compatible layer so downstream consumers do not need a direct ic-stable-structures dependency.',
           ],
         },
       },
       {
-        heading: { ja: '03 / 品質保証と 2.x API 互換性契約', en: '03 / Quality Gates & API Stability' },
+        heading: { ja: '03 / OSS としての品質ゲートと互換性管理', en: '03 / Quality Gates & 2.x API Governance' },
         bullets: {
           ja: [
-            'パブリック API の機械検証：docs/PUBLIC_API_2_0.snapshot に公開シンボルを固定し、scripts/check-public-api-snapshot.sh で意図しないシグネチャ変更を検知。',
-            '永続化・障害系テスト：トランザクションファサード、チェックサム検証、アップグレード永続化テスト、PocketIC 統合テストおよび監視メトリクス（allocated_bytes / orphan_bytes_estimate / page_table_bytes / zero_extent_count）を整備。',
+            '公開 API スナップショット検査：docs/PUBLIC_API_2_0.snapshot に全公開シンボルを記録し、CI スクリプト（check-public-api-snapshot.sh）で意図しないシグネチャ変更や破壊的変更を機械的にブロックしています。',
+            '永続化テストと観測指標：トランザクション、チェックサム検証、モジュール更新を跨いだ永続化テスト（PocketIC）、およびメモリ使用状況を観測する安定メトリクス（allocated_bytes / orphan_bytes_estimate 等）を整備しています。',
           ],
           en: [
-            'Automated API surface governance: locks all public rustdoc items in docs/PUBLIC_API_2_0.snapshot and enforces compatibility via scripts/check-public-api-snapshot.sh.',
-            'Verification suite covers transaction facades, checksum flows, upgrade persistence, PocketIC tests, and stable storage telemetry metrics.',
+            'Automated semver protection: tracks every rustdoc-visible item in docs/PUBLIC_API_2_0.snapshot and enforces 2.x source compatibility in CI.',
+            'Tests transaction facades, checksum verification, across-upgrade persistence (PocketIC), and stable storage monitoring fields.',
           ],
         },
       },
       {
-        heading: { ja: '04 / 明示している制約と境界', en: '04 / Explicit Constraints' },
+        heading: { ja: '04 / 明示している制約と責務の境界', en: '04 / Explicit Constraints & Boundaries' },
         bullets: {
           ja: [
-            'v6 → v8 の直接インプレース移行は非対応（旧バージョンでエクスポートし、新規 v8 環境へインポートする運用を明記）。',
-            'MemoryId の自動予約は行わず、利用側アプリケーションが ID を選択しアップグレードを跨いで固定管理する責務分離。',
-            'import / export / compact API は現行の Rust ファサードでは未公開。',
+            '旧 v6 レイアウトから v8 への直接上書きアップグレードはサポートせず、旧版でのエクスポートと新規 v8 環境へのインポート手順をリリースノートで明記しています。',
+            'メモリ領域 ID（MemoryId）はライブラリ側で勝手に予約せず、呼び出し側アプリが選択してアップグレード後も同じ ID を渡し続ける責務分離にしています。',
+            'import / export / compact 用の高レベル補助 API は現行の Rust ファサードではまだ公開していません。',
           ],
           en: [
-            'No direct in-place upgrade from v6 to v8 (requires export/import into a fresh v8 instance).',
-            'The crate intentionally does not reserve a MemoryId; applications must choose and persist one across upgrades.',
-            'import, export, and compact are not exposed on the current Rust facade.',
+            'No automatic in-place migration from v6 to v8 (requires export and re-import into a fresh v8 instance).',
+            'Does not reserve a MemoryId internally; the host application owns choosing and preserving a dedicated MemoryId across upgrades.',
+            'High-level import/export/compact helpers are not yet exposed on the public Rust facade.',
           ],
         },
       },
     ],
     links: [
-      { label: { ja: 'crates.io', en: 'crates.io' }, href: 'https://crates.io/crates/ic-sqlite-vfs', primary: true },
-      { label: { ja: 'GitHub', en: 'GitHub' }, href: 'https://github.com/humandebri/ic-sqlite-vfs' },
+      { label: { ja: 'crates.io で見る', en: 'View on crates.io' }, href: 'https://crates.io/crates/ic-sqlite-vfs', primary: true },
+      { label: { ja: 'GitHub リポジトリ', en: 'GitHub Repository' }, href: 'https://github.com/humandebri/ic-sqlite-vfs' },
     ],
   },
 };
 
 export const stackRows: StackRow[] = [
   {
-    label: { ja: 'Languages', en: 'Languages' },
+    label: { ja: '言語', en: 'Languages' },
     items: ['TypeScript', 'Rust', 'Python', 'SQL', 'Swift'],
   },
   {
-    label: { ja: 'Web / Edge', en: 'Web / Edge' },
+    label: { ja: 'Web / エッジ', en: 'Web / Edge' },
     items: ['React', 'TanStack Start', 'Astro', 'Hono', 'Tailwind CSS', 'Cloudflare Workers / D1 / R2', 'MapLibre'],
   },
   {
-    label: { ja: 'Systems / Data', en: 'Systems / Data' },
+    label: { ja: 'DB / システム基盤', en: 'Systems / Data' },
     items: ['SQLite (Custom VFS)', 'Database Design', 'WebAssembly', 'Durable Objects', 'QuickJS', 'GitHub Actions'],
   },
   {
-    label: { ja: 'AI / Verify', en: 'AI / Verify' },
+    label: { ja: 'AI / 検証ツール', en: 'AI / Verify' },
     items: ['RAG / Wiki-Style DB', 'AI Agent Tooling', 'Quantized LLM Inference', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
   },
 ];
