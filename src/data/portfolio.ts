@@ -100,8 +100,8 @@ export const profile = {
     },
     activity: { ja: 'GitHub 活動', en: 'GitHub Activity' },
     activityValue: {
-      ja: '2022年1月〜（公開リポジトリ 100+）',
-      en: 'Since Jan 2022 (100+ public repos)',
+      ja: '2022年1月〜（OSS・個人開発を継続公開）',
+      en: 'Since Jan 2022 (Active OSS & Product Dev)',
     },
     core: { ja: '主要言語', en: 'Core' },
     oss: { ja: '公開クレート', en: 'Published Crate' },
@@ -142,13 +142,13 @@ export const experiences: ExperienceItem[] = [
     },
     bullets: {
       ja: [
-        'ベクトルDB単体のRAGでは追跡しにくい最新の判断・出典・ノート間関係を扱うため、memory / knowledge / skill / session の4ストア＋出典ルートを持つ構造化VFSスキーマを設計',
-        'リモートMCPサーバー、Web UI、CLI、ブラウザ拡張、iOSアプリからの同時更新競合を防ぐ etag 楽観的排他制御・アトミックバッチ書き込み・ロール制御を実装',
+        'LLM API / RAGによるドキュメント検索・構造化出力・出典付与を実装したうえで、ベクトル検索単体では追跡しにくい過去の判断・根拠・手順を扱うため、memory / knowledge / skill / session の4ストア＋出典ルートを持つ構造化VFSスキーマを設計',
+        'リモートMCPサーバー、Web UI、CLI、ブラウザ拡張、iOSアプリからの同時更新競合を防ぐ ETag 楽観的排他制御・アトミックバッチ書き込み・ロール制御を実装',
         '自作した Rust 製ストレージ基盤 ic-sqlite-vfs の本番導入・保守および回帰検証用の評価スイート・ベンチマークを整備',
       ],
       en: [
-        'Designed a structured 4-store VFS schema (memory, knowledge, skill, session + source citations) to complement vector RAG',
-        'Implemented etag optimistic concurrency control, atomic batch writes, and role-based access across Remote MCP, Web UI, CLI, browser extension, and iOS clients',
+        'Built LLM API / RAG retrieval with source attribution, then designed a structured 4-store VFS schema (memory, knowledge, skill, session + source citations) to complement vector search',
+        'Implemented ETag optimistic concurrency control, atomic batch writes, and role-based access across Remote MCP, Web UI, CLI, browser extension, and iOS clients',
         'Integrated custom Rust storage crate ic-sqlite-vfs into production workloads alongside evaluation suites and benchmarks',
       ],
     },
@@ -157,23 +157,21 @@ export const experiences: ExperienceItem[] = [
   {
     periodLabel: { ja: '2025.04 – 現在', en: '2025.04 – Present' },
     role: {
-      ja: 'DBベース Webアプリケーション・ECサイト・RAG開発（クライアント受託・チーム協働）',
-      en: 'Database-Driven Web Applications, E-Commerce & RAG (Client Projects / Team Dev)',
+      ja: 'Webアプリケーション・ECサイト開発（クライアント受託・チーム協働）',
+      en: 'Database-Driven Web Applications & E-Commerce (Client Projects / Team Dev)',
     },
     summary: {
-      ja: '2024年9月の独立・Web/DB技術習得期間を経て、2025年4月より業務要件・状態遷移が複雑なWebシステムおよび実店舗向けECサイトの設計・開発・本番運用を担当。',
-      en: 'Following independent transition and focused Web/DB development from Sep 2024, designing, shipping, and operating production web systems and e-commerce platforms since Apr 2025.',
+      ja: '2024年9月の独立・Web/DB技術習得期間を経て、2025年4月より2〜3名の受託チームにて、業務要件・状態遷移が複雑なWebシステムおよび実店舗向けECサイトの設計・開発・本番運用を担当。',
+      en: 'Following independent transition and focused Web/DB development from Sep 2024, designing, shipping, and operating production web systems and e-commerce platforms in a 2–3 person team since Apr 2025.',
     },
     bullets: {
       ja: [
-        '中古車アグリゲーターサイト：複数加盟社向けの条件合致マッチング・限定通知ロジックや、オークション機能の期限区分・締切タイミングの状態管理をDBスキーマ（Supabase / PostgreSQL、SQLite）とバックエンド（TypeScript / Rust / Cloudflare Workers / AWS EC2）へ実装',
-        'ベーグル専門店ECサイト：「店頭受け取り」と「通販（配送）」の2系統が混在する注文区分のデータモデル設計、決済連携、注文〜キャンセルフロー（状態遷移・データ整合性）を構築・運用',
-        'LLM API および RAG を用いた検索・生成機能の設計・実装',
+        '中古車アグリゲーターサイト（2025.07–2026.05）：複数加盟社向けの条件合致マッチング・限定通知ロジックや、オークション機能の期限区分・締切タイミングの状態管理をDBスキーマ（Supabase / PostgreSQL、SQLite）とバックエンドへ実装',
+        'ベーグル専門店ECサイト（2025.04–現在）：「店頭受け取り」と「通販（配送）」の2系統が混在する注文区分のデータモデル設計、決済連携、注文〜キャンセルフロー（状態遷移・データ整合性）を構築・運用',
       ],
       en: [
-        'Used-car aggregator: designed conditional dealer notifications and auction deadline state machines across Supabase (PostgreSQL), SQLite, TypeScript/Rust, Cloudflare Workers, and AWS EC2',
-        'Specialty bagel shop e-commerce: modeled dual fulfillment flows (in-store pickup vs. shipping), payment integration, and order/cancellation state consistency',
-        'Implemented LLM API and RAG-based search and generation features',
+        'Used-car aggregator (2025.07–2026.05): designed conditional dealer notifications and auction deadline state machines across Supabase (PostgreSQL), SQLite, and TypeScript/Rust backends',
+        'Specialty bagel shop e-commerce (2025.04–Present): modeled dual fulfillment flows (in-store pickup vs. shipping), payment integration, and order/cancellation state consistency',
       ],
     },
     stack: ['TypeScript', 'React', 'Next.js', 'Supabase (PostgreSQL)', 'Cloudflare Workers', 'AWS (EC2)'],
@@ -483,112 +481,28 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'ic-cell',
-    name: 'ic-cell',
-    period: '2026.11–',
-    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
-    status: { ja: 'プロトタイプ', en: 'Prototype' },
-    scope: { ja: 'ステートフル実行基盤', en: 'Stateful Runtime' },
-    featured: true,
-    summary: {
-      ja: '自作した ic-sqlite-vfs を実際のランタイムから使って検証するために構築した、セルフホスト型 Durable Objects 基盤。オフチェーン実行環境（celld）と分散 SQLite 永続化を組み合わせています。',
-      en: 'Self-hosted Durable Objects runtime prototype built as a real consumer of ic-sqlite-vfs, pairing off-chain cell execution (celld) with persistent SQLite storage.',
-    },
-    details: {
-      ja: [
-        'celld の単一ライター実行モデルと SQLite のページ単位永続化を組み合わせ、実行場所と状態の保存先を分離',
-        '自作ライブラリ（ic-sqlite-vfs）を別プロダクトから呼び出すことで、公開 API の使い勝手と境界を検証',
-      ],
-      en: [
-        'Pairs single-writer cell execution with page-level SQLite persistence to decouple compute hosts from durable state',
-        'Validates ic-sqlite-vfs API ergonomics from a downstream runtime consumer',
-      ],
-    },
-    stack: ['Rust', 'SQLite', 'Durable Objects', 'WebAssembly'],
-    links: [
-      {
-        label: { ja: 'GitHub', en: 'GitHub' },
-        href: 'https://github.com/humandebri/ic-cell',
-        primary: true,
-      },
-    ],
-  },
-  {
-    id: 'ic-hono',
-    name: 'ic-hono',
-    period: '2026.05–',
-    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
-    status: { ja: 'v1 preview (0.2.0)', en: 'v1 preview (0.2.0)' },
-    scope: { ja: 'Web 標準エッジランタイム', en: 'Edge Runtime Kernel' },
-    featured: true,
-    summary: {
-      ja: 'QuickJS と Rust/Wasm を組み合わせ、Web フレームワーク Hono（app.fetch）を Wasm コンテナ上で動かす Worker 互換ランタイム。対応 API と非対応範囲を仕様として明示して設計しています。',
-      en: 'QuickJS + Rust/Wasm runtime kernel capable of running bundled Hono applications over an explicitly scoped Web Standards (Fetch/Crypto/Cache) subset.',
-    },
-    details: {
-      ja: [
-        'Request / Response / Headers / URL / Web Crypto（SHA-256・HMAC）/ Cache API サブセットを Rust ↔ QuickJS ブリッジで実装し、バンドルのロールバックに対応',
-        '非対応範囲の明示：Streams、DOM API、Node.js コアモジュールは v1 preview の対象外として切り分け',
-      ],
-      en: [
-        'Implements Fetch, Web Crypto (SHA-256/HMAC), and Cache subsets across 4 modular Rust crates with bundle rollback support',
-        'Explicitly excludes Streams, DOM APIs, and Node.js core modules from the v1 preview contract',
-      ],
-    },
-    stack: ['Rust', 'TypeScript', 'Hono', 'QuickJS', 'WebAssembly'],
-    links: [
-      {
-        label: { ja: 'GitHub', en: 'GitHub' },
-        href: 'https://github.com/humandebri/ic-hono',
-        primary: true,
-      },
-    ],
-  },
-  {
-    id: 'formal-verify',
-    name: 'formal-verify',
-    period: '2026.11–',
-    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
-    status: { ja: 'v0.6.0 / CI 運用中', en: 'v0.6.0 / CI' },
-    scope: { ja: '形式検証 CLI / AI エージェント連携', en: 'Formal Verification CLI' },
-    featured: true,
-    summary: {
-      ja: 'AI が生成したコードや設計のバグを反例駆動で潰すため、Z3 / cvc5・Quint・Verus・Kani・Lean 4 を単一 CLI から呼び出して検証記録を残す Python ツール。建築時代の「型式認定」の検証文化を着想源にしています。',
-      en: 'Zero-dependency Python CLI uniting Z3/cvc5, Quint, Verus, Kani, and Lean 4 so coding agents can verify invariants and record audit evidence.',
-    },
-    details: {
-      ja: [
-        '外部 Python 依存ゼロ。実行ごとに入力と出力ログの SHA256 ハッシュ・検証器バージョンを JSON で保存し、再現性を確保',
-        '終了コード 0 を「証明完了」ではなく「ツールが違反を報告しなかった（clean）」と厳密に定義し、Lean の sorry 残存や未信頼公理をエラーとして検出',
-      ],
-      en: [
-        'Zero external Python dependencies; records SHA256 hashes, stdout/stderr, and prover versions in structured JSON',
-        'Distinguishes clean runs from full proofs and flags Lean sorry usage or untrusted axioms in CI',
-      ],
-    },
-    stack: ['Python', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
-    links: [
-      {
-        label: { ja: 'GitHub', en: 'GitHub' },
-        href: 'https://github.com/humandebri/formal-verify',
-        primary: true,
-      },
-    ],
-  },
-  {
     id: 'ic-imajev',
     name: 'ic-imajev',
     period: '2026.10–',
     ownership: { ja: '業務関連 OSS (Apache-2.0)', en: 'Work-Related OSS (Apache-2.0)' },
     status: { ja: '実験公開中', en: 'Experimental' },
     scope: { ja: '量子化推論ランタイム', en: 'Quantized Inference' },
-    featured: false,
+    featured: true,
     summary: {
       ja: 'オープンウェイト 4B 意思決定モデル（Qwen3.5-4B + LoRA）の INT8 量子化推論ランタイムを Rust/Wasm で実装し、Python クライアント〜React Web Worker UI まで一貫構築。',
       en: 'Rust/Wasm inference runtime for an INT8-quantized 4B decision model (Qwen3.5-4B + LoRA), complete with a Python client and React Web Worker UI.',
     },
-    details: { ja: [], en: [] },
-    stack: ['Rust', 'Wasm', 'Python', 'React'],
+    details: {
+      ja: [
+        'INT8 バックボーンと F32 LoRA / 読み出し層を組み合わせ、Wasm 実行命令数制限下で分割推論・数値精度検証を行うランタイムを実装',
+        'Python クライアントによる中間状態引き継ぎと、React Web Worker 上での非同期クエリ実行 UI を構築',
+      ],
+      en: [
+        'Combines an INT8 quantized backbone with F32 LoRA/readout layers and numerical verification gates under Wasm instruction budgets',
+        'Includes a Python state-carrying client and a React Web Worker frontend for browser query execution',
+      ],
+    },
+    stack: ['Rust', 'WebAssembly', 'Python', 'React', 'TypeScript'],
     links: [
       {
         label: { ja: 'GitHub', en: 'GitHub' },
@@ -610,7 +524,7 @@ export const projects: Project[] = [
       en: 'Serverless 384-dimensional multilingual text embedding engine in Rust/Wasm.',
     },
     details: { ja: [], en: [] },
-    stack: ['Rust', 'Wasm', 'NLP'],
+    stack: ['Rust', 'Wasm', 'Python', 'NLP'],
     links: [
       {
         label: { ja: 'GitHub', en: 'GitHub' },
@@ -631,11 +545,74 @@ export const projects: Project[] = [
       en: 'Swift Package for calling distributed Wasm services natively from iOS and macOS apps.',
     },
     details: { ja: [], en: [] },
-    stack: ['Swift', 'iOS / macOS', 'SPM'],
+    stack: ['Swift', 'Rust', 'iOS / macOS', 'SPM'],
     links: [
       {
         label: { ja: 'GitHub', en: 'GitHub' },
         href: 'https://github.com/humandebri/ICNativeClient',
+      },
+    ],
+  },
+  {
+    id: 'ic-hono',
+    name: 'ic-hono',
+    period: '2026.05–',
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
+    status: { ja: 'v1 preview (0.2.0)', en: 'v1 preview (0.2.0)' },
+    scope: { ja: 'Web 標準エッジランタイム', en: 'Edge Runtime Kernel' },
+    featured: false,
+    summary: {
+      ja: 'QuickJS と Rust/Wasm を組み合わせ、Web フレームワーク Hono（app.fetch）を Wasm コンテナ上で動かす Worker 互換ランタイム。',
+      en: 'QuickJS + Rust/Wasm runtime kernel running bundled Hono applications over an explicitly scoped Web Standards subset.',
+    },
+    details: { ja: [], en: [] },
+    stack: ['Rust', 'TypeScript', 'Hono', 'QuickJS', 'WebAssembly'],
+    links: [
+      {
+        label: { ja: 'GitHub', en: 'GitHub' },
+        href: 'https://github.com/humandebri/ic-hono',
+      },
+    ],
+  },
+  {
+    id: 'ic-cell',
+    name: 'ic-cell',
+    period: '2026.11–',
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
+    status: { ja: 'プロトタイプ', en: 'Prototype' },
+    scope: { ja: '永続化アダプタ検証', en: 'Persistence Prototype' },
+    featured: false,
+    summary: {
+      ja: '自作した ic-sqlite-vfs を外部ランタイムから利用する境界検証用に作成した、LTX レプリケーション・リース制御プロトタイプ。',
+      en: 'Experimental LTX replication and lease-fencing prototype built to test ic-sqlite-vfs integration boundaries.',
+    },
+    details: { ja: [], en: [] },
+    stack: ['Rust', 'SQLite', 'TypeScript', 'WebAssembly'],
+    links: [
+      {
+        label: { ja: 'GitHub', en: 'GitHub' },
+        href: 'https://github.com/humandebri/ic-cell',
+      },
+    ],
+  },
+  {
+    id: 'formal-verify',
+    name: 'formal-verify',
+    period: '2026.11–',
+    ownership: { ja: '個人開発 · MIT', en: 'Personal · MIT' },
+    status: { ja: 'v0.6.0', en: 'v0.6.0' },
+    scope: { ja: '検証 CLI ラッパー / Agent Skill', en: 'Verification CLI Skill' },
+    featured: false,
+    summary: {
+      ja: 'コーディングエージェントから各種検証器 CLI を共通形式で呼び出し、入出力ハッシュと実行ログを記録する軽量 Python ラッパー。',
+      en: 'Lightweight zero-dependency Python CLI wrapper for invoking local verification tools from coding agents and recording run hashes.',
+    },
+    details: { ja: [], en: [] },
+    stack: ['Python', 'CLI', 'GitHub Actions'],
+    links: [
+      {
+        label: { ja: 'GitHub', en: 'GitHub' },
+        href: 'https://github.com/humandebri/formal-verify',
       },
     ],
   },
@@ -915,7 +892,7 @@ export const stackRows: StackRow[] = [
     items: ['PostgreSQL (Supabase)', 'SQLite (Custom VFS)', 'AWS (EC2)', 'WebAssembly', 'Durable Objects', 'QuickJS', 'GitHub Actions'],
   },
   {
-    label: { ja: 'AI / 検証ツール', en: 'AI / Verify' },
-    items: ['Remote MCP', 'RAG / Structured VFS', 'AI Agent Tooling', 'Quantized LLM Inference', 'Z3 / cvc5', 'Quint', 'Verus', 'Kani', 'Lean 4'],
+    label: { ja: 'AI / エージェント基盤', en: 'AI / Agent Infra' },
+    items: ['Remote MCP', 'RAG / Structured VFS', 'AI Agent Tooling', 'Quantized LLM & Embedding Inference', 'Evaluation Suites'],
   },
 ];
