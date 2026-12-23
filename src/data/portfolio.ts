@@ -336,7 +336,7 @@ export const projects: Project[] = [
   {
     id: 'route-bus',
     name: '旅バスマップ (route-bus)',
-    period: '2026.10–',
+    period: '2026.09–',
     ownership: { ja: '個人開発', en: 'Personal Project' },
     status: { ja: '本番公開中', en: 'Live' },
     scope: { ja: 'Web アプリ / データパイプライン', en: 'Web App / Data Pipeline' },
@@ -347,12 +347,12 @@ export const projects: Project[] = [
     },
     details: {
       ja: [
-        '「半径 600m 以内」のような単純な距離結合では無関係な施設が混ざるため除外し、公式バス案内や名称照合で裏付けが取れた 661 系統・2,259 地点（停留所と観光地の紐づけ 12,434 件）のみを掲載',
+        '「半径 600m 以内」のような単純な距離結合では無関係な施設が混ざるため除外し、公式バス案内や名称照合で裏付けが取れた 661 系統・2,259 地点（停留所と観光地の紐づけ 12,434 件）を公開候補データとして整備',
         '文化財データで主屋・蔵・門・塀に分かれて登録される地点を施設単位に統合し、検証済みのスナップショットだけを本番 DB（D1）へ投入する運用に分離',
         '割り切った範囲：全国の完全網羅・リアルタイム運行・徒歩ルート案内は扱わず、徒歩時間は直線距離（70m/分）の目安として明示',
       ],
       en: [
-        'Rejected naive 600m radius matching due to false positives; curates 661 routes, 2,259 spots, and 12,434 verified stop-to-spot links backed by official transit guides',
+        'Rejected naive 600m radius matching due to false positives; curates 661 routes, 2,259 spots, and 12,434 verified stop-to-spot links as validated publication candidates backed by official transit guides',
         'Consolidates fragmented heritage entries (main house, gate, storehouse) into single facilities and isolates validated snapshots before D1 ingestion',
         'Explicit scope limits: no realtime bus locations, turn-by-turn walking routes, or full nationwide coverage',
       ],
@@ -489,8 +489,8 @@ export const projects: Project[] = [
     scope: { ja: '量子化推論ランタイム', en: 'Quantized Inference' },
     featured: true,
     summary: {
-      ja: 'オープンウェイト 4B 意思決定モデル（Qwen3.5-4B + LoRA）の INT8 量子化推論ランタイムを Rust/Wasm で実装し、Python クライアント〜React Web Worker UI まで一貫構築。',
-      en: 'Rust/Wasm inference runtime for an INT8-quantized 4B decision model (Qwen3.5-4B + LoRA), complete with a Python client and React Web Worker UI.',
+      ja: 'Qwen3.5-4B + LoRA を用いた選択肢評価型の意思決定モデルについて、INT8 量子化推論ランタイムを Rust/Wasm で実装し、Python クライアントと React Web Worker UI を構築。',
+      en: 'Rust/Wasm inference runtime for an INT8-quantized 4B choice-scoring decision model (Qwen3.5-4B + LoRA), with a Python client and React Web Worker UI.',
     },
     details: {
       ja: [
@@ -642,9 +642,9 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     meta: [
       { label: { ja: '区分 / 担当', en: 'Ownership & Role' }, value: { ja: '個人開発（データ収集基盤・バックエンド・地図 UI まで単独実装）', en: 'Personal Project — Solo End-to-End (Data Pipeline, Backend, UI)' } },
-      { label: { ja: 'データ規模', en: 'Dataset Scale' }, value: { ja: '661 系統 / 2,259 地点 / 停留所と観光地の紐づけ 12,434 件', en: '661 routes / 2,259 spots / 12,434 verified stop-to-spot links' } },
+      { label: { ja: 'データ規模', en: 'Dataset Scale' }, value: { ja: '公開候補 661 系統 / 2,259 地点 / 停留所と観光地の紐づけ 12,434 件', en: '661 routes / 2,259 spots / 12,434 verified stop-to-spot candidate links' } },
       { label: { ja: '技術構成', en: 'Tech Stack' }, value: { ja: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python', en: 'TanStack Start, React, TypeScript, MapLibre, Cloudflare Workers / D1 / R2, Python' } },
-      { label: { ja: '公開状況', en: 'Status' }, value: { ja: '公開中（2026年10月〜）', en: 'Live since October 2026' } },
+      { label: { ja: '公開状況', en: 'Status' }, value: { ja: '公開中（2026年9月初回公開）', en: 'Live since September 2026' } },
     ],
     sections: [
       {
